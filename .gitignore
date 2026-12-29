@@ -27,7 +27,13 @@ build/
 _minted*/
 *.pyg
 
-# Keep published PDFs, logos and chart assets in version control.
+# Campus: personal assets and generated presentations stay on this machine.
+# Only neutral examples in Campus/docs are shared.
+/Campus/institution.local.tex
+/Campus/brand/*
+!/Campus/brand/README.txt
+/Campus/*.pdf
+/Campus/preview/
 
 # Python chart tools
 __pycache__/

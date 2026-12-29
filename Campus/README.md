@@ -1,12 +1,12 @@
 # Campus · 学校与机构学术汇报模板
 
-16∶9 中文 Beamer 模板，默认使用大连理工大学校标。编译方式为 XeLaTeX。
+16∶9 中文 Beamer 模板，公开示例使用虚构校名和几何纹样。编译方式为 XeLaTeX。
 
 ## 新建一份汇报
 
 1. 复制整个模板文件夹，打开 [main.tex](main.tex)，修改标题、姓名、院系和日期。
 2. 在 [layouts](layouts/) 编辑正文，在 [figures](figures/) 放插图。默认保留 6 页。五种可选正文页已在主文件中注释，去掉对应行开头的百分号即可启用。页面顺序由 `main.tex` 中的 `\input` 决定。
-3. 双击 [build.cmd](build.cmd) 生成 [main.pdf](main.pdf)。脚本自动编译两次，中间文件放在 `build/`。也可在根目录连续运行两次 `xelatex main.tex`。
+3. 双击 [build.cmd](build.cmd) 生成 `main.pdf`。脚本自动编译两次，中间文件放在 `build/`。也可在根目录连续运行两次 `xelatex main.tex`。
 
 ## 调整外观
 
@@ -14,9 +14,9 @@ Campus 的三个样式共用同一份正文、学校配置和编译脚本。
 
 | 样式 | 图案 | 排版 |
 | --- | --- | --- |
-| [A](preview/styles.pdf#page=1) | 校徽刻纹 | 标题左对齐，右侧为校徽局部 |
-| [B](preview/styles.pdf#page=3) | 弧形锦纹 | 标题居中，两侧有连续弧纹 |
-| [C](preview/styles.pdf#page=5) | 秩序柱廊 | 标题居中，底边有拱形线条 |
+| [A](docs/styles.pdf#page=1) | 校徽刻纹 | 标题左对齐，右侧为标志局部，示例使用几何刻纹 |
+| [B](docs/styles.pdf#page=3) | 弧形锦纹 | 标题居中，两侧有连续弧纹 |
+| [C](docs/styles.pdf#page=5) | 秩序柱廊 | 标题居中，底边有拱形线条 |
 
 四个参数位于 main.tex 开头。默认答疑页跟随封面，只需修改第一行的字母。
 
@@ -38,14 +38,14 @@ Campus 的三个样式共用同一份正文、学校配置和编译脚本。
 
 | 文件 | 用途 |
 | --- | --- |
-| [preview/styles.pdf](preview/styles.pdf) | 用书签切换 A、B、C 的封面与答疑页 |
-| [preview/institutions.pdf](preview/institutions.pdf) | 比较三套机构配色及校名排版 |
-| [preview/layouts.pdf](preview/layouts.pdf) | 九种正文版式的占位稿，页码与完整示例对应 |
-| [preview/gallery.pdf](preview/gallery.pdf) | 查看含公式、图表和结论的完整示例 |
+| [docs/styles.pdf](docs/styles.pdf) | 用书签切换 A、B、C 的封面与答疑页 |
+| [docs/institutions.pdf](docs/institutions.pdf) | 比较三套机构配色及校名排版 |
+| [docs/layouts.pdf](docs/layouts.pdf) | 九种正文版式的占位稿，页码与完整示例对应 |
+| [docs/gallery.pdf](docs/gallery.pdf) | 查看含公式、图表和结论的完整示例 |
 | [sample/gallery.tex](sample/gallery.tex) | 独立的示例源码，外观参数与主稿分开 |
-| [sample/preview.cmd](sample/preview.cmd) | 重新编译示例，更新 `preview/gallery.pdf` |
+| [sample/preview.cmd](sample/preview.cmd) | 重新编译示例，更新本地 `preview/gallery.pdf` |
 
-样式、机构和占位稿为静态预览。示例数据由四个假设分数计算。编译示例时从根目录执行 `build.cmd gallery`，或双击 `sample/preview.cmd`。只编写主稿时可以不复制 `sample/` 和 `preview/`。
+`docs/` 内是公开的静态预览。请勿用个人版编译结果覆盖这些文件。示例数据由四个假设分数计算。编译示例时从根目录执行 `build.cmd gallery`，或双击 `sample/preview.cmd`。只编写主稿时可以不复制 `sample/` 和 `docs/`。
 
 ## 正文与插图
 
@@ -65,14 +65,30 @@ Campus 的三个样式共用同一份正文、学校配置和编译脚本。
 
 ## 切换学校或机构
 
-在 [institution.tex](institution.tex) 修改 `\providecommand{\ActiveInstitution}{dut}` 的最后一项。可选 `dut`（大连理工大学）、`school`（绿色双语示例）、`lab`（长机构名示例）、`custom`（自定义）。
+[institution.tex](institution.tex) 提供 `demo`（蓝色几何刻纹）、`school`（绿色双语）、`lab`（长机构名）和 `custom`（自定义）四个预设。公开版默认使用 `demo`。
 
-使用 `custom` 时，在同一文件中编辑机构配置。标志放进 [brand](brand/)，所有路径相对模板根目录。
+### 只在本机使用个人标志
+
+将获准使用的素材放入 [brand/](brand/)，在 `main.tex` 同一目录新建 `institution.local.tex`。可参考以下内容，路径相对 Campus 目录。
+
+~~~tex
+\providecommand{\ActiveInstitution}{personal}
+\TideProfile{personal}{
+ name={机构全称}, english={Example Institute}, short={机构简称},
+ primary=245077, mode=wordmark,
+ logo={brand/logo.png}, logoWhite={brand/logo-white.png},
+ seal={brand/seal.pdf}, sealWhite={brand/seal-white.pdf}
+}
+~~~
+
+本地配置会优先加载。只想使用预设时，文件中仅需一行 `\providecommand{\ActiveInstitution}{school}`。要恢复公开版，可将本地配置移出模板目录再编译。
+
+仓库的 `.gitignore` 排除了本地配置、`brand/` 中的个人素材、Campus 目录下直接生成的 PDF 以及 `preview/`。直接复制文件夹或手工打包时仍会包含这些文件。分享前请核对文件清单，避免把个人素材放入 `docs/` 或 `sample/`。
 
 | 字段 | 含义 |
 | --- | --- |
 | `name`、`english`、`short` | 正式名称、可选英文名、正文简称。简称留空时使用全称 |
-| `primary` | 六位十六进制主色，不带井号。可参考大工配置指定其他颜色 |
+| `primary` | 六位十六进制主色，不带井号。可参考 demo 配置指定其他颜色 |
 | `logo`、`logoWhite` | 白底用的普通标志、深色背景用的反白标志，支持 PDF、PNG、JPG。文件缺失时显示机构文字 |
 | `mode` | `auto` 自动判断，`wordmark` 完整横标，`emblem` 徽章配文字，`text` 纯文字 |
 | `seal`、`sealWhite` | A 版右侧大图案使用的方形普通版和反白版。素材不全时自动切换为 B |
@@ -99,4 +115,4 @@ Campus 的三个样式共用同一份正文、学校配置和编译脚本。
 
 ## 编译环境与素材
 
-模板依赖 ctex、Beamer、TikZ 和 booktabs。大工横标取自用户提供的演示文件。右侧底纹使用项目已有的大工矢量校徽，来源见 brand/README.txt。school 和 lab 仅演示文字排版，不对应真实机构。
+模板依赖 ctex、Beamer、TikZ 和 booktabs。 公开示例的刻度图案由 [sample/dial.tex](sample/dial.tex) 绘制，预置两份矢量 PDF，无需自行编译。示例名称和图案不代表任何真实机构。

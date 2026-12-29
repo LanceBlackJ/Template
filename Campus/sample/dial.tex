@@ -1,0 +1,24 @@
+\documentclass[tikz,border=0pt]{standalone}
+% Abstract dial for the public Campus example, dark and light versions.
+\definecolor{dialink}{HTML}{245077}
+\begin{document}
+\foreach \tone in {dialink,white}{
+\begin{tikzpicture}[x=1mm,y=1mm,color=\tone]
+ \path[use as bounding box] (-50,-50) rectangle (50,50);
+ \draw[line width=1.1mm] (0,0) circle (48);
+ \draw[line width=.3mm] (0,0) circle (46) (0,0) circle (37);
+ \foreach \a in {0,5,...,355}{
+   \draw[rotate=\a,line width=.47mm] (0,40.5) -- (0,43.8);
+ }
+ \foreach \a in {0,30,...,330}{
+   \draw[rotate=\a,line width=1.05mm] (0,38.5) -- (0,44.2);
+ }
+ \foreach \a in {0,15,...,345}{
+   \begin{scope}[rotate=\a]
+   \draw[line width=.6mm] (0,8) .. controls (-5,14) and (-4,26) .. (0,34)
+      .. controls (4,26) and (5,14) .. (0,8);
+   \end{scope}
+ }
+ \draw[line width=.85mm] (0,0) circle (7);
+\end{tikzpicture}}
+\end{document}
