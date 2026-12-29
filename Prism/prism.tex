@@ -1,0 +1,38 @@
+\input{numerals.tex}
+\definecolor{Rose}{HTML}{E64D93}
+\definecolor{Azure}{HTML}{478BE8}
+\definecolor{Halo}{HTML}{FF99D5}
+\definecolor{Ice}{HTML}{89E8FF}
+\definecolor{Lilac}{HTML}{ECEAFF}
+\definecolor{Ivory}{HTML}{FAFAFF}
+\IfFontExistsTF{Noto Serif SC}{\newCJKfontfamily\PrismFace[FakeBold=1.16]{Noto Serif SC}}{\newCJKfontfamily\PrismFace{FandolSong-Bold.otf}}
+\IfFontExistsTF{Arial}{\newfontfamily\Caps[LetterSpace=11]{Arial}}{\newfontfamily\Caps[LetterSpace=11]{TeX Gyre Heros}}
+\newcommand\PrismImage{\includegraphics[width=16.02cm,height=9.02cm]{assets/prism.png}}
+\newcommand\Glint[3]{\begin{scope}[shift={(#1)},scale=#2]
+  \path[#3] (0,1.32)--(.104,.19)--(.94,.54)--(.21,0)--(.94,-.54)--(.104,-.19)--(0,-1.32)--(-.104,-.19)--(-.94,-.54)--(-.21,0)--(-.94,.54)--(-.104,.19)--cycle;
+\end{scope}}
+\newcommand\GlowMark{\tikz[baseline=-.095cm]{\Glint{0,0}{.225}{top color=Halo,middle color=white,bottom color=Ice}}}
+\newcommand\MiniGlint{\tikz[baseline=-.085cm]{\Glint{0,0}{.155}{top color=Rose,bottom color=Azure}}}
+\setbeamertemplate{section page}{\Surface{%
+ \fill[Ivory] (0,0) rectangle (16,9);
+ \node[anchor=west,text=PlumeSub,font=\PlumeSize{8}{10}] at (1,8.11){\LMark{6mm}{PlumeInk}{Rose}{Azure}\quad\PageHome};
+ \node[anchor=east,text=PlumeSub,font=\Caps\PlumeSize{8.2}{10}] at (15,8.11){\CoverDate};
+ \ifPrismAppendix\PrismLetter\else\PrismNumber\fi
+ \node[anchor=west,text=PlumeAccent,font=\Caps\bfseries\PlumeSize{8}{10}] at (1.22,6.96){\ifPrismAppendix APPENDIX\else SECTION\fi};
+ \shade[left color=Rose,right color=Azure] (3.17,6.945) rectangle (3.90,6.967);
+ \Glint{6.45,6.46}{.33}{top color=Rose,bottom color=Azure}
+ \Glint{6.88,6.72}{.102}{fill=Rose}
+ \node[anchor=south west,text width=7.33cm,text=PlumeInk,font=\PrismFace\PlumeSize{24}{28}] at (7.66,6.03){\insertsectionhead};
+ \node[anchor=north west,text width=7.33cm,text=PlumeAccent,font=\PlumeRoman\itshape\PlumeSize{12.4}{15}] at (7.74,5.82){\PlumeEN};
+ \node[anchor=north west,text=PlumeInk] at (7.74,4.94){\FitList{\arabic{section}}{7.25cm}{3.87cm}{本节内容}};
+ \node[anchor=west,text=PlumeSub,font=\PlumeSize{8.4}{10.6}] at (1,.65){\hyperlink{Navigation1}{$\leftarrow$\quad 返回首页}};
+ \node[anchor=east,text=PlumeSub,font=\PlumeSize{8.4}{10.6}] at (15,.65){\PageNum};
+}}
+\Heading{\PrismFrameHeading}{%
+ \ifnum\value{section}>0\relax\PrismNav\hspace{3mm}{\color{PlumeAccent}\PlumeRoman\itshape\bfseries\PlumeSize{11.5}{13}\hyperlinksectionstart{\SecNo}}\hspace{.7em}\fi\BodyLabel}{%
+ \pgfmathsetmacro{\reach}{14.2*min(1,\insertframenumber/max(1,\inserttotalframenumber))}
+ \draw[PlumeLine,line width=.37pt](0,0)--(14.2,0);
+ \shade[left color=Rose,middle color=PlumeAccent,right color=Azure] (0,-.012) rectangle (\reach,.012);
+ \Glint{\reach,0}{.157}{top color=Rose,bottom color=Azure}}
+\renewcommand\PlumePoint[2]{\par{\bfseries\color{PlumeInk}\MiniGlint\hspace{.48em}#1\par}\vspace{.36em}{\color{PlumeSub}#2\par}}
+\setbeamertemplate{itemize item}{\scalebox{.71}{\MiniGlint}}

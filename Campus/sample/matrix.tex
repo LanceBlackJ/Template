@@ -1,0 +1,18 @@
+\begin{frame}{中间排名的候选项如何变化？}
+ \TText{固定分数 $(2,1,0,-1)$，对比五个温度下各候选项的权重。}
+ \vspace{2.6mm}
+ {\renewcommand{\arraystretch}{1.41}
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+ \toprule
+ \textbf{温度} $T$ & \textbf{A} & \textcolor{Sea}{\textbf{B}} & \textbf{C} & \textbf{D} & \textbf{前两项合计}\\
+ \midrule
+ 0.5 & 86.50\% & 11.71\% & 1.58\% & 0.21\% & 98.20\%\\
+ 1.0 & 64.39\% & 23.69\% & 8.71\% & 3.21\% & 88.08\%\\
+ 1.5 & 52.29\% & 26.85\% & 13.78\% & 7.08\% & 79.14\%\\
+ 2.0 & 45.51\% & \textbf{\textcolor{Sea}{27.60\%}} & 16.74\% & 10.15\% & 73.11\%\\
+ 4.0 & 34.99\% & 27.25\% & 21.22\% & 16.53\% & 62.25\%\\
+ \bottomrule
+ \end{tabular*}\par}
+ \vspace{2.7mm}
+ \TPart{B 项先升后降}{五个取值中，B 项在 $T=2$ 时权重最高。表中各项与合计分别由未舍入的数值计算。}
+\end{frame}

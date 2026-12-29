@@ -1,0 +1,1 @@
+大图 model.pdf；对照图 left.pdf 和 right.pdf。图片会保留原色，如需通篇黑白，请使用黑白原图。

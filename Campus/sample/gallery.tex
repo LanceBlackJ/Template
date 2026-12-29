@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+% 在模板根目录编译 sample/gallery.tex，或双击本目录中的 preview.cmd。
+% Campus · 学校与机构学术汇报模板
+\documentclass[aspectratio=169,9pt]{beamer}
+\usetheme{Tide}
+\input{institution}
+
+% 外观参数。通常只改第一行，保存后用 XeLaTeX 编译。
+% A 每行建议约 10 个汉字，B、C 约 15 个。长标题用 \TideBreak{} 分行。
+\TideFinish{A}            % A 校徽刻纹 / B 弧形锦纹 / C 秩序柱廊
+\TideEndFinish{same}      % 答疑页：same 跟随封面，也可指定 A、B、C
+\TidePatternStrength{100} % 封面与答疑页纹样浓度，0–150，0 隐藏，100 原版
+\TideHeaderStrength{100}  % 正文页眉纹样浓度，0–150，0 隐藏，100 原版
+
+\title[注意力分布与温度参数]{温度参数如何影响注意力分布}
+\subtitle[The Effect of Temperature on Attention Weights]{The Effect of Temperature on Attention Weights}
+\author{汇报人}\institute{人工智能课题组}
+\date{\the\year 年 \the\month 月}
+\input{sample/bars}
+\begin{document}
+\TCover
+\input{sample/problem}
+\input{sample/workflow}
+\input{sample/method}
+\input{sample/derivation}
+\input{sample/pair}
+\input{sample/evidence}
+\input{sample/matrix}
+\input{sample/focus}
+\input{sample/summary}
+\TEnd{谢谢聆听}{Questions and Discussion}
+\end{document}

@@ -1,0 +1,335 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeTide}[Tide 1.7]
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage[UTF8,scheme=plain,fontset=none]{ctex}
+\RequirePackage{tikz,booktabs}
+\usefonttheme{professionalfonts}
+\IfFontExistsTF{Microsoft YaHei}{
+ \setCJKsansfont[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}
+ \setCJKmainfont[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}
+}{\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+ \setCJKmainfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+
+% The complete institution is selected after loading the theme.
+\pgfkeys{/Tide/.is family,/Tide,
+ name/.store in=\TideName,english/.store in=\TideEnglish,short/.store in=\TideShort,
+ seal/.store in=\TIseal,sealWhite/.store in=\TIsealWhite,sealTrim/.store in=\TIsealTrim,
+ logo/.store in=\TIlogo,logoWhite/.store in=\TIwhite,
+ mode/.is choice,
+ mode/auto/.code={\def\TImode{0}},mode/wordmark/.code={\def\TImode{1}},
+ mode/emblem/.code={\def\TImode{2}},mode/text/.code={\def\TImode{3}},
+ trim/.store in=\TItrim,trimWhite/.store in=\TItrimW,
+ primary/.store in=\TIprimary,deep/.store in=\TIdeep,
+ bright/.store in=\TIbright,foam/.store in=\TIfoam,
+ ink/.store in=\TIink,slate/.store in=\TIslate,mist/.store in=\TImist}
+\newcommand{\TideProfile}[2]{\expandafter\def\csname TIprofile@#1\endcsname{\pgfkeys{/Tide/.cd,#2}}}
+\newcommand{\TIcolor}[3]{\ifx#2\@empty\colorlet{#1}{#3}\else\definecolor{#1}{HTML}{#2}\fi}
+\newcommand{\TideUse}[1]{%
+ \ifcsname TIprofile@#1\endcsname
+ \pgfkeys{/Tide/.cd,name={},english={},short={},seal={},sealWhite={},sealTrim={0bp 0bp 0bp 0bp},mode=auto,logo={},logoWhite={},
+ trim={0bp 0bp 0bp 0bp},trimWhite={0bp 0bp 0bp 0bp},
+ primary=104F99,deep={},bright={},foam={},mist={},ink={},slate={}}%
+ \csname TIprofile@#1\endcsname
+ \ifx\TideName\@empty\let\TideName\TideEnglish\let\TideEnglish\@empty\fi
+ \ifx\TideShort\@empty\let\TideShort\TideName\fi
+ \definecolor{Sea}{HTML}{\TIprimary}%
+ \TIcolor{Deep}{\TIdeep}{Sea!64!black}%
+ \TIcolor{Bright}{\TIbright}{Sea!76!white}%
+ \TIcolor{Foam}{\TIfoam}{Bright!52!white}%
+ \TIcolor{Mist}{\TImist}{Sea!7!white}%
+ \TIcolor{Ink}{\TIink}{Sea!32!black}%
+ \TIcolor{Slate}{\TIslate}{Deep!73!white}%
+ \else\PackageError{Tide}{Unknown institution '#1'}{Check the profile in institution.tex.}\fi}
+\TideProfile{default}{name={}}\TideUse{default}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Sea}
+\setbeamercolor{alerted text}{fg=Sea}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{\vbox to 9.6mm{\vfil}}
+\setbeamersize{text margin left=8.5mm,text margin right=8.5mm}
+\setbeamertemplate{itemize item}{\color{Sea}\rule[.15ex]{.42em}{.42em}}
+\newcommand{\TS}[2]{\fontsize{#1}{#2}\selectfont}
+\newsavebox{\TBox}
+\newcommand{\TFit}[2]{\sbox{\TBox}{#2}\ifdim\wd\TBox>#1\resizebox{#1}{!}{\usebox\TBox}\else\usebox\TBox\fi}
+\newcommand{\TCanvas}[1]{%
+ \begin{tikzpicture}[x=1cm,y=1cm,inner sep=0pt,outer sep=0pt]
+ \path[use as bounding box](0,0) rectangle (16,9);
+ \begin{scope}[overlay]
+ \clip (0,0) rectangle (16,9);
+ #1
+ \end{scope}
+ \end{tikzpicture}}
+\newif\ifTideProgress
+\TideProgresstrue
+\newif\ifTideDark
+\IfFontExistsTF{STZhongsong}{
+ \setCJKfamilyfont{TideSong}[FakeBold=1.1]{STZhongsong}
+}{\setCJKfamilyfont{TideSong}{FandolSong-Bold.otf}}
+\IfFontExistsTF{Times New Roman}{\newfontfamily\TideLatin{Times New Roman}}{\newfontfamily\TideLatin{TeX Gyre Termes}}
+\newcommand{\TideBreak}{\\[1.2mm]}
+\newcommand{\TideEnBreak}{\\[.6mm]}
+% A compact mark in the header and a bilingual signature on the two full pages.
+\newsavebox{\TIraw}
+\newcommand{\TItext}[1]{%
+ \ifnum#1=1\relax
+  \TFit{29.5mm}{\bfseries\TS{9.65}{11.6}\TideShort}%
+ \else
+  \ifx\TideEnglish\@empty
+    \TFit{84mm}{\bfseries\TS{13.2}{16}\TideName}%
+  \else
+   \ifnum\TImode=3\relax
+    \shortstack[c]{\TFit{84mm}{\bfseries\TS{13.2}{16}\TideName}\\[1.1mm]\TFit{84mm}{\TS{7.5}{9}\TideEnglish}}%
+   \else
+    \shortstack[c]{\TFit{84mm}{\bfseries\TS{13.2}{16}\TideName}\\[1.1mm]\TFit{84mm}{\TS{7.5}{9}\TideEnglish}}%
+   \fi
+  \fi
+ \fi}
+\newcommand{\TIimage}[1]{\includegraphics[trim=#1,clip]{\TIfile}}
+\newcommand{\TIbrand}[1]{\begingroup
+ \ifnum#1>0\relax
+   \color{white}\let\TIfile\TIwhite\let\TIcut\TItrimW
+ \else
+   \color{Sea}\let\TIfile\TIlogo\let\TIcut\TItrim
+ \fi
+ \ifnum#1=1\relax\def\TImaxW{30mm}\def\TImaxH{6.25mm}\def\TIem{6.45mm}\def\TIgap{1.35mm}%
+ \else\def\TImaxW{58mm}\def\TImaxH{9.1mm}\def\TIem{9.4mm}\def\TIgap{2.35mm}\fi
+ \ifnum\TImode<3\relax
+  \ifx\TIfile\@empty\def\TImode{3}\else
+   \IfFileExists{\TIfile}{%
+    \sbox{\TIraw}{\expandafter\TIimage\expandafter{\TIcut}}%
+    \ifnum\TImode=0\relax
+     \ifdim\wd\TIraw>2.05\ht\TIraw\def\TImode{1}\else\def\TImode{2}\fi
+    \fi
+   }{\PackageWarning{Tide}{Logo \TIfile\space not found; using institution text}\def\TImode{3}}%
+  \fi
+ \fi
+ \ifcase\TImode\or
+  \TFit{\TImaxW}{\resizebox{!}{\TImaxH}{\usebox{\TIraw}}}%
+ \or
+  \raisebox{-.5\height}{\TFit{\TIem}{\resizebox{!}{\TIem}{\usebox{\TIraw}}}}%
+  \hspace{\TIgap}\raisebox{-.5\height}{\TItext{#1}}%
+ \or\TItext{#1}\fi
+ \endgroup}
+\newcommand{\TNo}[1]{\ifnum#1<10 0\fi#1}
+\setbeamertemplate{background}{\TCanvas{%
+ \fill[Sea] (0,7.66) rectangle (16,9);\ifnum\TIheaderamount>0\relax\TIFrieze\fi
+ \node[anchor=east] at (15.15,8.33){\TIbrand{1}};
+ \node[anchor=west,text=Slate] at (.85,.455){\TS{7.75}{9.4}\hyperlink{Navigation1}{\TFit{9.2cm}{\insertshorttitle}}};
+ \ifTideProgress
+  \pgfmathsetmacro{\TIpos}{11.42+2.10*min(1,\insertframenumber/max(1,\inserttotalframenumber))}
+  \draw[Sea!17,line width=1.21pt](11.42,.455)--(13.52,.455);
+  \draw[Sea,line width=1.21pt](11.42,.455)--(\TIpos,.455);
+ \fi
+ \node[anchor=east,text=Deep] at (15.15,.455){\TS{8.65}{10}\bfseries\TNo{\insertframenumber}\hspace{1.35mm}{\color{Slate}\mdseries/\hspace{1.35mm}\TNo{\inserttotalframenumber}}};
+}}
+\setbeamertemplate{frametitle}{%
+ \nointerlineskip\vbox to 13.4mm{\vfil\hbox{\color{white}\bfseries\TS{15.1}{18.3}\TFit{10.28cm}{\insertframetitle}}\vfil}
+ \vspace{4.55mm}}
+\newcommand{\TImetaSep}{\hspace{3.9mm}{\color{TIDiv}\rule[-.38mm]{.44pt}{3.05mm}}\hspace{3.9mm}}
+\newcommand{\TIMeta}{%
+ \begingroup\TS{10.45}{13}%
+ \let\TIsep\@empty%
+ \ifx\insertauthor\@empty\else\textbf{\insertauthor}\let\TIsep\TImetaSep\fi%
+ \ifx\insertinstitute\@empty\else\TIsep\insertinstitute\let\TIsep\TImetaSep\fi%
+ \ifx\insertdate\@empty\else\TIsep\insertdate\fi%
+ \endgroup}
+\newcommand{\TITitleFit}[3]{%
+ \sbox{\TIraw}{\ifnum\TideStyle=1\shortstack[l]{#3}\else\shortstack[c]{#3}\fi}%
+ \TFit{#1}{\ifdim\dimexpr\ht\TIraw+\dp\TIraw\relax>#2\resizebox*{!}{#2}{\usebox{\TIraw}}\else\usebox{\TIraw}\fi}}
+\newcommand{\TIArcade}{%
+ \foreach \i in {-6,...,6}{
+ \pgfmathsetmacro{\x}{8+\i*1.44}
+ \pgfmathsetmacro{\y}{.118*\i*\i-.51}
+ \pgfmathsetmacro{\v}{(19+abs(\i)*3.0)*(\TIamount/100)}
+ \begin{scope}[shift={(\x,\y)}]
+  \foreach \r in {.19,.265,.34,.415,.49,.565,.64}{
+  \draw[TIplate!\v!TIground,line width=.33pt](-\r,-6)--(-\r,0) arc(180:0:\r)--(\r,-6);
+  }
+  \draw[TIplate!\v!TIground,line width=.54pt](0,-6)--(0,-.16);
+  \fill[TIplate!\v!TIground](0,.105)--(.068,-.024)--(0,-.153)--(-.068,-.024)--cycle;
+ \end{scope}
+ }}
+\def\TIFirst{seal}
+\def\TISecond{brocade}
+\def\TIThird{arcade}
+\def\TIsame{same}
+\pgfkeys{/TideFinish/.is choice,
+ /TideFinish/A/.code={\def\TIFinish{seal}},
+ /TideFinish/B/.code={\def\TIFinish{brocade}},
+ /TideFinish/C/.code={\def\TIFinish{arcade}},
+ /TideFinish/Archive/.style={/TideFinish=A},
+ /TideFinish/archive/.style={/TideFinish=A},
+ /TideFinish/Brocade/.style={/TideFinish=B},
+ /TideFinish/Colonnade/.style={/TideFinish=C},
+ /TideFinish/colonnade/.style={/TideFinish=C},
+ /TideFinish/seal/.style={/TideFinish=A},
+ /TideFinish/brocade/.style={/TideFinish=B},
+ /TideFinish/arcade/.style={/TideFinish=C}}
+\newcommand{\TideFinish}[1]{\pgfkeys{/TideFinish=#1}}
+\newcommand{\TideEndFinish}[1]{\def\TIendchoice{#1}}
+\newcommand{\TidePatternStrength}[1]{\pgfmathtruncatemacro{\TIamount}{min(150,max(0,#1))}}
+\newcommand{\TideHeaderStrength}[1]{\pgfmathtruncatemacro{\TIheaderamount}{min(150,max(0,#1))}}
+\TideEndFinish{same}
+\TidePatternStrength{100}
+\TideHeaderStrength{100}
+\TideFinish{seal}
+\newcommand{\TISelect}{%
+ \ifTideDark\else
+  \ifx\TIendchoice\TIsame\else\expandafter\TideFinish\expandafter{\TIendchoice}\fi
+ \fi
+ \def\TideStyle{2}%
+ \ifx\TIFinish\TIThird\def\TideStyle{3}\fi
+ \ifx\TIFinish\TIFirst
+  \ifx\TIseal\@empty\else\ifx\TIsealWhite\@empty\else
+   \IfFileExists{\TIseal}{\IfFileExists{\TIsealWhite}{\def\TideStyle{1}}{}}{}%
+  \fi\fi
+ \fi}
+\newcommand{\TIsealArt}[1]{\includegraphics[width=13.62cm,trim=#1,clip]{\TIStampFile}}
+
+\newcommand{\TIStamp}[1]{%
+ \node[opacity={#1*(\TIamount/100)}] at (18.04,4.5){\expandafter\TIsealArt\expandafter{\TIsealTrim}};}
+\newcommand{\TISignet}{%
+ \ifTideDark\let\TIStampFile\TIsealWhite\else\let\TIStampFile\TIseal\fi
+ \TIStamp{.056}
+ \begin{scope}
+  \global\let\TIstripe\@empty
+  \foreach \j in {0,...,177}{\pgfmathsetmacro{\yy}{\j*.0514}
+  \xdef\TIstripe{\TIstripe (9,\yy) rectangle ++(7.1,.023)}}
+  \clip \TIstripe;\global\let\TIstripe\@empty
+  \TIStamp{.18}
+ \end{scope}}
+\newcommand{\TIFrieze}{%
+ \begin{scope}
+  \clip (0,7.66) rectangle (16,9);
+  \colorlet{TIground}{Sea}\colorlet{TIplate}{white}
+  \foreach \i in {0,...,2}{
+   \foreach \j in {-3,...,3}{
+    \pgfmathsetmacro{\k}{\j+.5*mod(\i,2)}
+    \pgfmathsetmacro{\x}{10.4+.8272*\k}
+    \pgfmathsetmacro{\y}{7.55+.4136*\i}
+    \pgfmathsetmacro{\t}{max(0,20-5.8*abs(\k)-5.6*\i)*(\TIheaderamount/100)}
+    \ifdim\t pt>1pt
+     \begin{scope}[shift={(\x,\y)},scale=.44]
+      \TIModule{\t}
+     \end{scope}
+    \fi
+   }
+  }
+ \end{scope}}
+\newcommand{\TIModule}[1]{%
+  \draw[TIplate!#1!TIground,line width=.41pt]
+  (.92,0) arc(0:180:.92) (.80,0) arc(0:180:.80)
+  (.66,0) arc(0:180:.66) (.52,0) arc(0:180:.52)
+  (.38,0) arc(0:180:.38)
+  (0,0)--(0,.22);
+  \fill[TIplate!#1!TIground](0,.31)--(-.068,.195)--(0,.075)--(.068,.195)--cycle;
+}
+\newcommand{\TIWeave}{%
+ \foreach \i in {0,...,7}{
+  \foreach \j in {-2,...,10}{
+   \pgfmathsetmacro{\x}{8+1.88*(\j-4)+.94*mod(\i,2)}
+   \pgfmathsetmacro{\y}{-.38+.94*\i}
+   \pgfmathsetmacro{\t}{max(0,48-8.25*\i-max(0,min(\x,16-\x))*7.8)*(\TIamount/100)}
+   \ifdim\t pt>1pt
+    \begin{scope}[shift={(\x,\y)}]
+    \TIModule{\t}
+    \end{scope}
+   \fi
+  }
+ }}
+\newcommand{\TIFace}[2]{%
+ \TISelect
+ \ifTideDark
+  \colorlet{TIground}{Sea}\colorlet{TIplate}{white}
+  \colorlet{TITitle}{white}\colorlet{TISub}{white!91!Sea}\colorlet{TINote}{white}\colorlet{TIDiv}{white!58!Sea}
+ \else
+  \colorlet{TIground}{white}\colorlet{TIplate}{Sea}
+  \colorlet{TITitle}{Sea}\colorlet{TISub}{Deep}\colorlet{TINote}{Slate}\colorlet{TIDiv}{Sea!49}
+ \fi
+ \fill[TIground](0,0)rectangle(16,9);
+ \ifnum\TideStyle=1
+  \ifTideDark\shade[left color=Sea!48!Deep,right color=Sea!89!Bright] (0,0) rectangle (16,9);\fi
+  \ifnum\TIamount>0\relax\TISignet\fi
+  \node[anchor=west] at (1.04,7.77){\ifTideDark\TIbrand{2}\else\TIbrand{0}\fi};
+  \node[text=TITitle,anchor=south west] at (.96,4.38){%
+   \TS{27.5}{33}\CJKfamily{TideSong}\TITitleFit{9.74cm}{19.4mm}{#1}};
+  \node[text=TISub,anchor=north west] at (1.04,3.93){%
+   \TideLatin\itshape\TS{13.6}{16}\TITitleFit{9.72cm}{11.1mm}{#2}};
+  \node[anchor=west,text=TINote] at (1.05,1.27){\TFit{9.74cm}{\TIMeta}};
+ \else
+  \ifnum\TIamount>0\relax\ifnum\TideStyle=2 \TIWeave\else\TIArcade\fi\fi
+  \node at (8,7.46){\ifTideDark\TIbrand{2}\else\TIbrand{0}\fi};
+  \node[text=TITitle,anchor=south] at (8,4.49){%
+   \TS{27.25}{33}\CJKfamily{TideSong}\TITitleFit{14.32cm}{18.6mm}{#1}};
+  \node[text=TISub,anchor=north] at (8,4.04){%
+   \TideLatin\itshape\TS{14.3}{17}\TITitleFit{13.96cm}{11.7mm}{#2}};
+  \node[text=TINote] at (8,1.33){\TFit{14.15cm}{\TIMeta}};
+ \fi
+}
+\newcommand{\TCover}{\begingroup
+ \setbeamertemplate{background}{\TCanvas{\TideDarktrue\TIFace{\inserttitle}{\insertsubtitle}}}
+ \begin{frame}[plain]\null\end{frame}\endgroup}
+\newcommand{\TEnd}[2]{\begingroup
+ \setbeamertemplate{background}{\TCanvas{\TideDarkfalse\TIFace{#1}{#2}}}
+ \begin{frame}[plain]\null\end{frame}\endgroup}
+\newcommand{\THead}[1]{\par{\color{Sea}\bfseries\TS{11.1}{14.25}#1\par}\vspace{1.55mm}}
+\newcommand{\TText}[1]{{\TS{9.1}{13.65}#1\par}}
+\newcommand{\TPart}[2]{\THead{#1}\TText{#2}}
+\newcommand{\TCap}[1]{\par\vspace{1.7mm}{\centering\color{Slate}\TS{8.1}{11}#1\par}}
+\newcommand{\TStrip}[1]{\par\begingroup\setlength{\fboxsep}{2.6mm}%
+ \noindent\colorbox{Mist!48!white}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\color{Deep}\TS{10.1}{13.6}#1\par}}\par\endgroup}
+\newcommand{\TFig}[3]{\par\begingroup\centering
+ \IfFileExists{#1}{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}}{%
+ \setlength{\fboxsep}{0pt}\colorbox{Mist!58!white}{\parbox[c][#2][c]{\linewidth}{\centering\color{Slate}\TS{9}{12}#3}}}\par\endgroup}
+
+% One line of the summary, with room for a two-line explanation.
+\newcommand{\TResult}[3]{%
+ \begin{columns}[c,onlytextwidth]
+  \column{.094\textwidth}
+   {\color{Sea}\bfseries\TS{15.75}{19}#1}
+  \column{.205\textwidth}
+   {\color{Deep}\bfseries\TS{10.75}{14}#2}
+  \column{.682\textwidth}
+   \TText{#3}
+ \end{columns}}
+\newcommand{\TResultRule}{\par\vspace{3.45mm}{\color{Sea!22}\hrule height .45pt}\vspace{3.45mm}}
+\newcommand{\TMetric}[2]{%
+ \par\noindent\TFit{\linewidth}{\textcolor{Sea}{\bfseries\TS{15.6}{18}#1}\hspace{1.65mm}{\color{Deep}\bfseries\TS{9.65}{12}#2}}\par}
+
+\newcommand{\TInsight}[2]{%
+ \par\noindent\begin{minipage}[c]{.26\linewidth}{\bfseries\color{Sea}\TS{10.5}{13}#1}\end{minipage}%
+ \hfill\begin{minipage}[c]{.70\linewidth}\TText{#2}\end{minipage}\par}
+\newcommand{\TThought}[2]{%
+ \begin{columns}[c,onlytextwidth]
+ \column{.344\textwidth}\raggedright{\color{Deep}\bfseries\TS{16.2}{23}#1\par}
+ \column{.605\textwidth}#2
+ \end{columns}}
+
+% Optional layouts. Widths follow the current column and institution palette.
+\newcommand{\TStage}[4]{%
+  {\TS{23}{26}\color{Sea}\bfseries #1\par}
+  \vspace{1.6mm}{\color{Sea!40}\hrule height .62pt}\vspace{3mm}
+  \THead{#2}
+  {\TS{11}{14}\color{Deep}#3\par}\vspace{3mm}
+  \TText{#4}}
+\newcommand{\TDerive}[3]{%
+  \par\noindent\begin{minipage}[c]{.53\linewidth}
+  {\TS{12}{15}\color{Deep}\TFit{\linewidth}{$\displaystyle #1$}}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.43\linewidth}
+  {\TS{9.9}{12}\bfseries\color{Sea}#2\par}\vspace{.8mm}\TText{#3}
+  \end{minipage}\par}
+\newcommand{\TPairLabel}[2]{%
+  \par\noindent{\TS{11}{14}\color{Deep}\bfseries #1\hfill{\color{Sea}#2}\par}
+  \vspace{1.6mm}{\color{Sea!32}\hrule height .5pt}\vspace{2.4mm}}
+\newcommand{\TFocus}[4]{%
+  \begin{columns}[c,onlytextwidth]
+  \column{.347\textwidth}
+    {\color{Sea}\bfseries\TS{34}{38}\TFit{\linewidth}{#1}\par}
+    \vspace{1.8mm}\THead{#2}\vspace{1mm}\TText{#3}
+  \column{.605\textwidth}#4
+  \end{columns}}

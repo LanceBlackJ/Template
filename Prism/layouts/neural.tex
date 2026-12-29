@@ -1,0 +1,26 @@
+\begin{PrismNight}{神经网络结构}
+ \begin{columns}[c,onlytextwidth]
+  \column{.603\textwidth}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+   \path[use as bounding box](-.8,-2.31) rectangle(7.55,2.38);
+   \foreach \a in {1,2,3}{
+    \foreach \b in {1,2,3,4}{
+     \draw[Ice!53!Midnight,line width=.55pt](0,{(2-\a)*1.06})--(3.32,{(2.5-\b)*1.06});}}
+   \PrismStep{2}{%
+    \foreach \a in {1,2,3,4}{\foreach \b in {1,2}{
+     \draw[Vega!61!Midnight,line width=.55pt](3.32,{(2.5-\a)*1.06})--(6.6,{(1.5-\b)*1.06});}}}
+   \foreach \i in {1,2,3}{\node[circle,draw=Ice,fill=Midnight,text=Ice,minimum size=7mm,inner sep=0pt] at (0,{(2-\i)*1.06}){$x_{\i}$};}
+   \foreach \i in {1,2,3,4}{\node[circle,draw=Vega,fill=Dusk,text=Snow,minimum size=7mm,inner sep=0pt] at (3.32,{(2.5-\i)*1.06}){$h_{\i}$};}
+   \PrismStep{2}{\foreach \i in {1,2}{\node[circle,draw=Halo,fill=Midnight,text=Halo,minimum size=7mm,inner sep=0pt] at (6.6,{(1.5-\i)*1.06}){$y_{\i}$};}}
+   \foreach \x/\name in {0/输入层,3.32/隐藏层,6.6/输出层}{\node[font=\small,text=Lilac] at (\x,-2.25){\name};}
+  \end{tikzpicture}
+  \column{.333\textwidth}
+    \ScienceTag{DENSE LAYERS}\par\vspace{3mm}
+    \ScienceTitle{逐层映射}\par\vspace{4mm}
+    \(\mathbf h=\sigma(W_1\mathbf x+\mathbf b_1)\)\par\vspace{2.3mm}
+    \PrismStep{2}{\(\mathbf y=W_2\mathbf h+\mathbf b_2\)}\par
+    \ScienceLine
+    \ScienceText{3 个输入、4 个隐藏单元、2 个输出。每条连线代表一个权重。}
+ \end{columns}
+\end{PrismNight}

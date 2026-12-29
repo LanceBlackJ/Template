@@ -1,0 +1,14 @@
+\begin{frame}{方法流程}
+ \begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box](0,0)rectangle(14.16,4.1);
+  \draw[-{Stealth[length=2mm]},PlumeLine,line width=.8pt] (.35,2.48)--(13.87,2.48);
+  \foreach \x/\num/\col/\labeltext/\desc in
+    {.35/01/Berry/输入/输入数据与预处理,5.23/02/PlumeAccent/处理/关键操作与参数,10.10/03/Ocean/输出/输出形式与评价方式}{
+    \node[anchor=west,inner sep=0,font=\PlumeRoman\itshape\PlumeSize{19}{21},text=\col] at (\x,3.33){\num};
+    \fill[white](\x,2.48) circle(.19);
+    \Glint{\x,2.48}{.18}{fill=\col}
+    \node[anchor=west,inner sep=0,font=\bfseries\large,text=PlumeInk] at (\x,1.62){\labeltext};
+    \node[anchor=north west,inner sep=0,text width=3.94cm,font=\small,text=PlumeSub] at (\x,1.05){\desc};
+  }
+ \end{tikzpicture}
+\end{frame}

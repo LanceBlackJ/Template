@@ -1,0 +1,17 @@
+\begin{frame}{研究计划}
+ \begin{columns}[c,onlytextwidth]
+  \column{.32\textwidth}
+   \PrismLabel{NEXT STEPS}\par\vspace{3.6mm}
+   \BigIdea{下一阶段\\研究目标}
+  \column{.63\textwidth}
+   \begin{tikzpicture}[x=1cm,y=1cm]
+   \draw[PlumeLine,line width=.8pt] (0,0)--(0,3.4);
+   \foreach \y/\t/\s/\col in {3.4/时间一/阶段目标与交付物/Berry,1.7/时间二/阶段目标与交付物/PlumeAccent,0/时间三/阶段目标与交付物/Ocean}{
+    \fill[white] (0,\y) circle(.2);
+    \Glint{0,\y}{.17}{fill=\col}
+    \node[anchor=west,text=\col,font=\bfseries] at (.34,\y){\t};
+    \node[anchor=west,text=PlumeInk,text width=5.55cm] at (2.54,\y){\s};
+   }
+   \end{tikzpicture}
+ \end{columns}
+\end{frame}

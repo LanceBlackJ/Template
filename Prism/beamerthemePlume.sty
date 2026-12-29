@@ -1,0 +1,150 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemePlume}[2026/12/28 Plume Prism L2]
+% 16:9, XeLaTeX. Geometric coordinates are in cm on a 16 x 9 cm canvas.
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage[UTF8,scheme=plain,fontset=none]{ctex}
+\RequirePackage{tikz,booktabs}
+\usetikzlibrary{arrows.meta}
+\usefonttheme{professionalfonts}
+\IfFontExistsTF{Calibri}{\setsansfont[Numbers=Lining]{Calibri}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Garamond}{\newfontfamily\PlumeRoman{Garamond}}{\newfontfamily\PlumeRoman{TeX Gyre Pagella}}
+\IfFontExistsTF{Microsoft YaHei}{
+  \setCJKsansfont[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}
+  \setCJKmainfont[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}
+}{
+  \IfFontExistsTF{PingFang SC}{
+    \setCJKsansfont[BoldFont={PingFang SC Semibold}]{PingFang SC}
+    \setCJKmainfont[BoldFont={PingFang SC Semibold}]{PingFang SC}
+  }{
+    \setCJKmainfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+    \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+  }
+}
+\definecolor{PlumeInk}{HTML}{171A40}
+\definecolor{PlumeSub}{HTML}{383D61}
+\definecolor{PlumeLine}{HTML}{CECEE4}
+\definecolor{PlumeAccent}{HTML}{6741CC}
+\newcommand\PlumeColor[1]{\definecolor{PlumeAccent}{HTML}{#1}}
+\newcommand\PlumeSize[2]{\fontsize{#1}{#2}\selectfont}
+\setbeamercolor{normal text}{fg=PlumeInk,bg=white}
+\setbeamercolor{structure}{fg=PlumeInk}
+\setbeamercolor{frametitle}{fg=PlumeInk,bg=white}
+\setbeamercolor{alerted text}{fg=PlumeAccent}
+\setbeamercolor{footline}{fg=PlumeSub,bg=white}
+\setbeamercolor{block title}{fg=PlumeAccent,bg=white}
+\setbeamercolor{block body}{fg=PlumeInk,bg=white}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{frametitle}{size=\fontsize{15}{19},series=\bfseries}
+\setbeamerfont{footline}{size=\fontsize{8.05}{10}}
+\setbeamerfont{title}{size=\fontsize{26}{32},series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{PlumeAccent}\raisebox{.24ex}{\rule{.43ex}{.43ex}}}
+\setbeamertemplate{itemize subitem}{\color{PlumeSub}\textendash}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{caption}{\raggedright\color{PlumeSub}\footnotesize\insertcaption\par}
+\newif\ifPlumeDividers
+\PlumeDividerstrue
+\newif\ifPlumeShowLogo
+\PlumeShowLogofalse
+\newcommand\PlumeLogoFile{}
+\newcommand\PlumeLogo[1]{\renewcommand\PlumeLogoFile{#1}\PlumeShowLogotrue}
+\newcommand\PlumeMark[1]{\ifPlumeShowLogo
+ \IfFileExists{\PlumeLogoFile}{\includegraphics[height=#1,width=21mm,keepaspectratio]{\PlumeLogoFile}}%
+ {\PackageWarning{beamerthemePlume}{Logo missing: \PlumeLogoFile}}\fi}
+\newcommand\PlumeEvent{}
+\newcommand\PlumeLabel[1]{\renewcommand\PlumeEvent{#1}}
+\newcommand\PlumeEN{}
+\newcommand\PlumeNo[1]{\ifnum#1<10 0\fi#1}
+\newcommand\PlumeSmall{\PlumeSize{8.45}{11.2}\color{PlumeSub}}
+\newcommand\PlumeNote[1]{\par\vspace{.9em}{\PlumeSmall #1\par}}
+\newcommand\PlumePoint[2]{\par{\bfseries #1\par}\vspace{.24em}{\color{PlumeSub}#2\par}}
+\newcommand\PlumeKey[1]{{\color{PlumeAccent}\bfseries #1}}
+\newcommand\PlumeRule{\par\nointerlineskip{\color{PlumeLine}\hrule height .38pt}\par}
+\setbeamertemplate{footline}{%
+ \begin{beamercolorbox}[wd=\paperwidth,ht=3.3mm,dp=3.7mm,leftskip=9mm,rightskip=9mm]{footline}%
+ \usebeamerfont{footline}\makebox[0pt][l]{\hyperlink{Navigation1}{\LMark{4.4mm}{PlumeInk}{Rose}{Azure}}\hspace{2mm}\insertshorttitle}\hfill
+ \insertshortdate\hfill
+ \makebox[0pt][r]{{\bfseries\color{PlumeAccent}\PlumeNo{\insertframenumber}}\hspace{.62em}/\hspace{.62em}\PlumeNo{\inserttotalframenumber}}%
+ \end{beamercolorbox}%
+}
+% Two passes. Each title records a logical slide number and a physical destination.
+% Group zero is the cover's list of sections. Keep only the first overlay.
+\newcommand\PlumeStore[4]{%
+  \ifcsname PlumeCount#1\endcsname
+    \expandafter\xdef\csname PlumeCount#1\endcsname{\number\numexpr\csname PlumeCount#1\endcsname+1\relax}%
+  \else\expandafter\gdef\csname PlumeCount#1\endcsname{1}\fi
+  
+  \ifnum#1=0\relax
+   \expandafter\gdef\csname firstPage\csname PlumeCount0\endcsname\endcsname{#2}\expandafter\gdef\csname toSec\csname PlumeCount0\endcsname\endcsname{#3}%
+   \expandafter\gdef\csname nameSec\csname PlumeCount0\endcsname\endcsname{#4}%
+  \fi
+  \expandafter\gdef\csname PlumeItem#1x\csname PlumeCount#1\endcsname\endcsname{\PlumeRow{#2}{#3}{#4}}%
+}
+\newcommand\PlumeCapture{%
+  \ifnum\value{section}>0\relax
+    \ifnum\beamer@slideinframe=1\relax
+      \if@filesw
+        \immediate\write\@auxout{\string\PlumeStore{\arabic{section}}{\arabic{framenumber}}{\arabic{page}}{\unexpanded\expandafter{\beamer@shortframetitle}}}%
+      \fi
+    \fi
+  \fi}
+\newcommand\PlumeRow[3]{%
+ \noindent\hyperlink{Navigation#2}{%
+   \makebox[\linewidth][l]{%
+    \parbox[c]{.846\linewidth}{\raggedright\strut #3\strut}%
+    \hfill{\color{PlumeAccent}\bfseries\PlumeNo{#1}}}}%
+ \par\vskip .51ex\PlumeRule\vskip .51ex}
+\newcommand\PlumeList[3]{%
+ \ifcsname PlumeCount#1\endcsname
+   \begin{minipage}{#2}
+    \parindent=0pt\parskip=0pt
+    {\PlumeSize{8.3}{10}\color{PlumeSub}#3\hfill 页码\par}\vspace{2.45mm}%
+    \PlumeRule\vspace{.85ex}%
+    \edef\PlumeN{\csname PlumeCount#1\endcsname}%
+    \ifnum\PlumeN>3\relax \PlumeSize{9}{12}\else\PlumeSize{10.3}{14}\fi
+    \@tempcnta=1\relax
+    \loop
+      \edef\PlumeI{\the\@tempcnta}%
+      \csname PlumeItem#1x\PlumeI\endcsname
+      \@tempcnta=\PlumeI\relax\advance\@tempcnta by1
+      \ifnum\@tempcnta>\PlumeN\relax\@tempcnta=99\fi
+    \ifnum\@tempcnta<6\repeat
+    \ifnum\PlumeN>5\relax {\PlumeSmall 前五页，共 \PlumeN\ 页\par}\fi
+   \end{minipage}%
+ \fi}
+
+\newcommand\TotalSec{\ifcsname PlumeCount0\endcsname\csname PlumeCount0\endcsname\else1\fi}
+\newcommand\GoSec[2]{\ifcsname toSec#1\endcsname\hyperlink{Navigation\csname toSec#1\endcsname}{#2}\else#2\fi}
+\newcommand\GoTitle[1]{\ifcsname nameSec#1\endcsname\csname nameSec#1\endcsname\else 章节标题\fi}
+\newcommand\PlumeCover{\begin{frame}[plain]\titlepage\end{frame}}
+\newcommand\Surface[1]{\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},every node/.style={inner sep=0,outer sep=0}]\clip(0,0) rectangle (16,9);#1\end{tikzpicture}}
+\newcommand\CoverLabel{\ifPlumeShowLogo\PlumeMark{6mm}\hspace{3mm}\fi\PlumeEvent}
+\newcommand\PAuthor{\textbf{\insertauthor}\quad\insertinstitute}
+\newcommand\CoverDate{\insertshortdate}
+\newcommand\Heading[3]{%
+ \setbeamertemplate{frametitle}{%
+ \nointerlineskip
+ \begin{beamercolorbox}[wd=\textwidth,sep=0pt]{frametitle}
+  \PlumeCapture\vskip 4.8mm
+  \hbox to \textwidth{#1\PrismTitleFit\hfill
+   {\normalfont\sffamily\PlumeSize{8.45}{10.5}\color{PlumeSub}\ifPlumeShowLogo\PlumeMark{5.3mm}\else#2\fi}}
+  \vskip 2.2mm\nointerlineskip\hbox to 0pt{\begin{tikzpicture}[overlay]#3\end{tikzpicture}\hss}
+ \end{beamercolorbox}}}
+\newcommand\BodyLabel{\ifx\insertframesubtitle\@empty\insertsectionhead\else\insertframesubtitle\fi}
+\newcommand\PageHome{\hyperlink{Navigation1}{\insertshorttitle}}
+\newcommand\SecNo{\PlumeNo{\insertsectionnumber}}
+\newcommand\PageNum{\PlumeNo{\insertframenumber}\enspace/\enspace\PlumeNo{\inserttotalframenumber}}
+\input{identity.tex}
+\input{prism.tex}
+\input{studio.tex}
+\input{academic.tex}
+\input{lumen.tex}
+\AtBeginSection[]{%
+  \if@filesw
+    \immediate\write\@auxout{\string\PlumeStore{0}{\number\numexpr\value{framenumber}+1\relax}{\arabic{page}}{\unexpanded\expandafter{\secname}}}%
+  \fi
+  \ifPlumeDividers\begin{frame}[plain]\sectionpage\end{frame}\fi
+}
+\newcommand\PlumeSection[2]{\gdef\PlumeEN{#2}\section{#1}\gdef\PlumeEN{}}
+\endinput

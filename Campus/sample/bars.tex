@@ -1,0 +1,11 @@
+% Two panels use the same 0–100 percent scale.
+\newcommand{\TWeightBars}[4]{\par\centering
+ \resizebox{.99\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=.866cm,inner sep=0pt,font=\TS{8.6}{10}]
+ \foreach \x/\label in {0/0,2.43/50,4.86/100}{
+  \draw[Sea!16,line width=.42pt](\x,-.25)--(\x,2.62);
+  \node[anchor=north,text=Slate]at(\x,-.39){\label\%};}
+ \foreach \y/\tag/\val/\tone in {2.35/A/#1/Deep,1.59/B/#2/Sea,.83/C/#3/Bright,.07/D/#4/Foam}{
+  \node[anchor=east,text=Deep] at(-.18,\y){\bfseries\tag};
+  \fill[\tone] (0,{\y-.14}) rectangle ({.0486*\val},{\y+.14});
+  \node[anchor=east,text=Deep] at (6.12,\y){\val\%};}
+ \end{tikzpicture}}\par}

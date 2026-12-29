@@ -1,0 +1,100 @@
+% 夜色、薄雾、白昼共用同一页眉、目录和页码。
+\newif\ifPrismDark
+\newif\ifPrismMist
+\newif\ifPrismEdges
+\newif\ifPrismReveal
+\PrismEdgestrue
+\definecolor{Midnight}{HTML}{0B1030}
+\definecolor{Dusk}{HTML}{191941}
+\definecolor{Mist}{HTML}{F6F5FF}
+\definecolor{Snow}{HTML}{F9F9FF}
+\definecolor{Vega}{HTML}{DACFFF}
+\newcommand\PrismPageArt{%
+ \begin{tikzpicture}[overlay,remember picture,shift={(current page.south west)},every node/.style={inner sep=0,outer sep=0}]
+ \clip (0,0) rectangle (16,9);
+ \ifPrismDark
+   \shade[left color=Midnight,right color=Dusk,shading angle=14] (0,0) rectangle(16,9);
+   \ifPrismHalo
+    \node[opacity=.078] at (10.65,5.05){\includegraphics[width=23.5cm,height=13.22cm]{assets/prism.png}};
+   \fi
+   \ifPrismEdges
+    \begin{scope}
+     \clip (10.1,9)--(16,9)--(16,8.53)--cycle;
+     \node[opacity=.9] at (10.1,8.66){\PrismImage};
+    \end{scope}
+    \begin{scope}
+     \clip (0,0)--(0,.20)--(5.36,0)--cycle;
+     \node at (-3.74,1){\PrismImage};
+    \end{scope}
+   \fi
+ \else
+   \ifPrismMist\fill[Mist] (0,0)rectangle(16,9);\fi
+   \ifPrismHalo
+    \begin{scope}[shift={(16,9)},xscale=3.25]
+     \ifPrismMist\colorlet{BasePaper}{Mist}\else\colorlet{BasePaper}{white}\fi
+     \shade[inner color=Azure!14,outer color=BasePaper](-.06,.34) circle(2.6cm);
+     \shade[inner color=Rose!13,outer color=BasePaper,opacity=.57](-1.0,.34) circle(1.7cm);
+    \end{scope}
+   \fi
+   \ifPrismEdges
+    \begin{scope}
+     \clip (10.35,9)--(16,9)--(16,8.57)--cycle;
+     \node[opacity=.61] at (10.1,8.66){\PrismImage};
+    \end{scope}
+    \begin{scope}
+     \clip (0,0)--(0,.20)--(4.7,0)--cycle;
+     \node[opacity=.52] at (-3.74,1){\PrismImage};
+    \end{scope}
+   \fi
+ \fi
+ \end{tikzpicture}}
+\setbeamertemplate{background}{\PrismPageArt}
+\setbeamercolor{footline}{fg=PlumeSub,bg=}
+\newcommand\PrismPaletteNight{%
+ \PrismDarktrue
+ \colorlet{PlumeInk}{Snow}\colorlet{PlumeSub}{Lilac}
+ \colorlet{PlumeAccent}{Ice}\colorlet{PlumeLine}{white!37!Midnight}
+ \colorlet{Rose}{Halo}\colorlet{Azure}{Ice}
+ \colorlet{Ocean}{Ice}\colorlet{Berry}{Halo}
+ \setbeamercolor{background canvas}{bg=Midnight}
+ \setbeamercolor{normal text}{fg=Snow,bg=Midnight}
+ \setbeamercolor{frametitle}{fg=Snow,bg=}
+ \setbeamercolor{structure}{fg=Ice}
+ \setbeamercolor{alerted text}{fg=Halo}
+ \setbeamercolor{footline}{fg=Lilac,bg=}
+ \usebeamercolor[fg]{normal text}}
+\NewDocumentEnvironment{PrismNight}{m+b}{%
+ \begingroup\PrismPaletteNight
+ \begin{frame}{#1}\color{Snow}#2\end{frame}\endgroup}{}
+\NewDocumentEnvironment{PrismSoft}{m+b}{%
+ \begingroup\PrismMisttrue
+ \setbeamercolor{background canvas}{bg=Mist}
+ \begin{frame}{#1}#2\end{frame}\endgroup}{}
+\newcommand\PrismStep[2]{\ifPrismReveal\uncover<#1->{#2}\else#2\fi}
+\newcommand\ScienceTag[1]{{\color{PlumeAccent}\PrismKicker{#1}\par}}
+\newcommand\ScienceTitle[1]{{\PrismFace\PlumeSize{16}{20}#1\par}}
+\newcommand\ScienceText[1]{{\color{PlumeSub}\PlumeSize{9.65}{13.9}#1\par}}
+\newcommand\HighlightValue[2]{{\PlumeRoman\bfseries\itshape\PlumeSize{30}{31}\color{#1}#2\par}}
+\newcommand\ScienceLine{\vspace{2mm}\PlumeRule\vspace{3.2mm}}
+% gallery.tex 始终读取演示文件。main.tex 仅读取用户自己导出的图。
+\AtBeginDocument{%
+ \ifdefined\PrismGallery\def\FigRoot{charts/rendered}\else\def\FigRoot{charts/live}\fi
+ \InputIfFileExists{\FigRoot/values.tex}{}{}}
+\newcommand\ScienceValue[1]{\ifcsname Prism#1\endcsname\csname Prism#1\endcsname\else --\fi}
+\newcommand\PlotCaption[1]{\par\vspace{2.2mm}{\color{PlumeSub}\PlumeSize{8.42}{11}%
+ \ifdefined\PrismGallery\textcolor{Berry}{\bfseries 模拟数据}\hspace{.9em}\fi#1\par}}
+\newcommand\SciencePlot[3]{%
+ \edef\prfile{\FigRoot/#1-\ifPrismDark night\else day\fi.pdf}%
+ \ifdefined\PrismGallery\else\ifcsname PrismChart#1\endcsname\else\def\prfile{charts/live/not-rendered.pdf}\fi\fi%
+ \IfFileExists{\prfile}{\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{\prfile}\par}{%
+   \ifPrismDark
+    \begin{minipage}[c][#2][c]{\linewidth}\centering\color{Lilac}
+    \PlumeRule\vspace{5mm}#3\par\vspace{5mm}\PlumeRule\end{minipage}%
+   \else\PrismFigure{#1-placeholder.pdf}{#2}{#3}\fi}}
+\newcommand\PrismFrameHeading{\ifPrismDark\mdseries\PrismFace\PlumeSize{16.5}{19}\else\bfseries\PlumeSize{15.5}{19}\fi}
+\newsavebox{\PrismTitleBox}
+\newcommand{\PrismTitleFit}{%
+ \sbox{\PrismTitleBox}{\strut\insertframetitle}%
+ \ifdim\wd\PrismTitleBox>10.23cm
+    \resizebox{10.23cm}{!}{\usebox{\PrismTitleBox}}%
+ \else\usebox{\PrismTitleBox}\fi}

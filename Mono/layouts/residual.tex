@@ -1,0 +1,33 @@
+% 可单独使用的矢量结构图，图和文字均可编辑。
+\begin{frame}{残差连接}
+ \centering
+ \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=.8pt,
+   layer/.style={text=white,fill=black,minimum width=2.25cm,minimum height=1.01cm,inner sep=0pt,font=\bfseries}]
+  \path[use as bounding box](-.25,-1.4) rectangle (13.53,2.26);
+  \node (x) at (0,0) {\large$\mathbf{x}$};
+  \node[layer] (l1) at (2.85,0) {线性映射};
+  \node[layer,fill=white,text=black,draw=black,minimum width=1.7cm] (relu) at (5.49,0) {\mdseries\Fdin\large ReLU};
+  \node[layer] (l2) at (8.13,0) {线性映射};
+  \node[circle,draw,minimum size=8mm,inner sep=0pt] (sum) at (10.93,0) {\large$+$};
+  \node (out) at (13.16,0) {\large$\mathbf{y}$};
+  \draw[->] (x)--(l1);
+  \draw[->] (l1)--(relu);
+  \draw[->] (relu)--(l2);
+  \draw[->] (l2)--(sum);
+  \draw[->] (sum)--(out);
+  \fill (.96,0) circle (1.6pt);
+  \draw[->] (.96,0) -- (.96,1.36) -- (10.93,1.36) -- (sum);
+  \node at (5.94,1.77) {\small 恒等映射};
+  \node at (2.85,-.94) {$d\rightarrow h$};
+  \node at (8.13,-.94) {$h\rightarrow d$};
+  \node at (10.93,-.94) {\small 逐元相加};
+ \end{tikzpicture}\par
+ \vspace{2.5mm}
+ \Fline{.6pt}\vspace{3mm}
+ \begin{columns}[c,onlytextwidth]
+  \column{.37\textwidth}
+   {\large$\mathbf{y}=\mathbf{x}+F(\mathbf{x})$}
+  \column{.6\textwidth}
+   两次线性映射将特征维度从 $d$ 变到 $h$，再变回 $d$。
+ \end{columns}
+\end{frame}

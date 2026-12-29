@@ -1,0 +1,14 @@
+\begin{frame}{从匹配分数到注意力权重}
+ \TText{取温度 $T=1$，用四个候选项展示归一化的计算过程。}
+ \vspace{3.6mm}
+ \begin{columns}[T,onlytextwidth]
+  \column{.304\textwidth}
+  \TStage{01}{减去最大值}{$(0,-1,-2,-3)$}{原分数为 $(2,1,0,-1)$。同时减去 2，保留分数差。}
+  \column{.304\textwidth}
+  \TStage{02}{计算指数}{$(1,e^{-1},e^{-2},e^{-3})$}{各项都变成正数，最大一项等于 1。}
+  \column{.304\textwidth}
+  \TStage{03}{除以总和}{$p_A\approx 64.39\%$}{四项的指数和约为 1.553，第一项权重是它的倒数。}
+ \end{columns}
+ \vspace{3.6mm}
+ \TStrip{给所有分数加上同一个常数，归一化后的权重保持不变。}
+\end{frame}

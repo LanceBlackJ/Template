@@ -1,0 +1,7 @@
+model,latency,accuracy
+Model A,13,91.8
+Model B,5,84.6
+Model C,8.5,87.9
+Model D,21,89.4
+Model E,29,93.1
+Model F,17,86.3

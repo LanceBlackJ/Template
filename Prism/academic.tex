@@ -1,0 +1,41 @@
+\definecolor{PrismCyan}{HTML}{36BDBB}
+\definecolor{PrismMuted}{HTML}{5B607E}
+\definecolor{PrismViolet}{HTML}{7952DA}
+
+% 学术组件
+\RequirePackage{listings}
+\IfFontExistsTF{Source Code Pro}{\newfontfamily\PrismMono{Source Code Pro}}{\newcommand\PrismMono{\ttfamily}}
+\lstdefinestyle{PrismPython}{
+ language=Python, basicstyle=\PrismMono\PlumeSize{8.8}{12}\color{PlumeInk},
+ keywordstyle=\color{PlumeAccent}\bfseries,
+ stringstyle=\color{Berry}, commentstyle=\color{PlumeSub},
+ emph={exp,sigmoid,ValueError,temperature}, emphstyle=\color{Ocean},
+ numbers=left,numberstyle=\PrismMono\PlumeSize{7.4}{9}\color{PlumeSub},
+ stepnumber=1,numbersep=2.8mm,xleftmargin=5.8mm,columns=fullflexible,
+ morekeywords={as,raise},keepspaces=true,showstringspaces=false,
+ breaklines=true,tabsize=4,aboveskip=1mm,belowskip=1mm
+}
+\newcommand\PrismBest[1]{{\color{PlumeAccent}\bfseries #1}}
+\newcommand\PrismSecond[1]{{\color{Ocean}\underline{#1}}}
+\newcounter{PrismFact}[section]
+\newcommand\PrismStatement[4]{%
+ \refstepcounter{PrismFact}\par\noindent
+ {\color{#1}\bfseries #2\hspace{.55em}{\PlumeRoman\itshape\PlumeSize{12}{14}\thePrismFact}}%
+ \hspace{1em}{\bfseries#3}\par\vspace{1.8mm}\PlumeRule\vspace{2.4mm}%
+ #4\par}
+\newcommand\PrismDefinition[2]{\PrismStatement{PlumeAccent}{定义}{#1}{#2}}
+\newcommand\PrismLemma[2]{\PrismStatement{Ocean}{引理}{#1}{#2}}
+\newcommand\PrismTheorem[2]{\PrismStatement{Berry}{定理}{#1}{#2}}
+\newenvironment{PrismProof}{\par\medskip{\color{PlumeAccent}\bfseries 证明}\quad\ignorespaces}
+ {\nobreak\hfill{\color{PlumeAccent}$\square$}\par}
+\newcommand\PrismPython[1]{\lstinputlisting[style=PrismPython]{#1}}
+\newcommand\PrismLayer[4]{%
+ \node[minimum width=2.65cm,minimum height=1.09cm,fill=#2!7,inner sep=0,text=PlumeInk,font=\bfseries\small] (#1) at (#3,0){#4};
+ \draw[line width=1pt,#2] (#1.north west)--(#1.north east);}
+\newcommand\PrismFlow[2]{\draw[PlumeSub,-{Stealth[length=1.8mm]},line width=.55pt] (#1.east)--(#2.west);}
+\setbeamertemplate{bibliography item}[text]
+\setbeamercolor{bibliography entry author}{fg=PlumeInk}
+\setbeamercolor{bibliography entry title}{fg=PlumeInk}
+\setbeamercolor{bibliography entry location}{fg=PlumeSub}
+\setbeamercolor{bibliography entry note}{fg=PlumeSub}
+\setbeamercolor{bibliography item}{fg=PlumeAccent}

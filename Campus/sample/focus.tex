@@ -1,0 +1,18 @@
+\begin{frame}{覆盖九成权重需要保留几项？}
+ \TFocus{3 项}{温度 $T=1$}{将候选项按权重从高到低排列。前两项占 88.08\%，前三项占 96.79\%。}{
+ \centering
+ \resizebox{.98\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=.855cm,inner sep=0pt,font=\TS{8.5}{10}]
+  \foreach \x/\v in {0/0,3.05/50,6.10/100}{
+   \draw[Sea!16,line width=.45pt](\x,-.3)--(\x,3.36);
+   \node[anchor=north,text=Slate] at (\x,-.44){\v\%};}
+  \foreach \y/\k/\v/\tone in {2.84/1/64.39/Sea!32,1.94/2/88.08/Sea!45,1.04/3/96.79/Sea,.14/4/100/Sea!30}{
+   \node[anchor=east,text=Deep] at (-.15,\y){前 \k\ 项};
+   \fill[\tone](0,{\y-.18})rectangle({.061*\v},{\y+.18});
+   \node[anchor=east,text=Deep] at (7.36,\y){\ifnum\k=3\bfseries\fi\v\%};}
+  \draw[Deep,dashed,line width=.69pt](5.49,-.25)--(5.49,3.38);
+  \node[anchor=south,text=Deep] at (5.49,3.46){90\%};
+ \end{tikzpicture}}\par
+ \TCap{按权重排序后的累计占比}}
+ \vspace{2.7mm}
+ \TStrip{同一阈值下，$T=0.5$ 时只需保留两项，$T=2$ 时则需要全部四项。}
+\end{frame}

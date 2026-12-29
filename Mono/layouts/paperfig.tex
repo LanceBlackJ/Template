@@ -1,0 +1,27 @@
+% 左侧优先放原图，右侧分开写图中能看到的内容和解读。
+\begin{frame}{论文图解}
+ \begin{columns}[c,onlytextwidth]
+  \column{.614\textwidth}
+   \ifdefined\MonoGallery
+    \FormaImage{assets/profile2.pdf}{41mm}{截面曲线}
+    \FormaNote{\textbf{图 1}\quad $f(x)=e^{-0.15x^2}\cos(2.62x)$\quad 自绘示例}
+   \else
+    \FormaImage{assets/paper.pdf}{41mm}{论文原图}
+    \FormaNote{\textbf{图号}\quad 作者，论文简称，年份}
+   \fi
+  \column{.335\textwidth}
+   \ifdefined\MonoGallery
+    {\Fhead\Fsize{15.4}{20}振幅如何变化？\par}
+    \vspace{5.2mm}
+    \MonoCol{图中现象}{中心峰最高。向两侧看，波峰和波谷逐渐接近零。}
+    \vspace{4.2mm}
+    \MonoCol{原因}{随着 $|x|$ 增大，指数项逐渐减小，振幅随之衰减。}
+   \else
+    {\Fhead\Fsize{15.4}{20}这幅图回答什么问题？\par}
+    \vspace{4mm}
+    \MonoCol{图中现象}{指出读者应该关注的位置和变化。}
+    \vspace{4mm}
+    \MonoCol{你的解读}{说明观察结果支持了哪个判断。}
+   \fi
+ \end{columns}
+\end{frame}

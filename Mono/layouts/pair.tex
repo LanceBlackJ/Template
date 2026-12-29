@@ -1,0 +1,20 @@
+\begin{frame}{定性对比}
+ \begin{columns}[T,onlytextwidth]
+  \column{.482\textwidth}
+   \ifdefined\MonoGallery
+    \FormaImage{assets/profile1.pdf}{38mm}{对照图}
+    \FormaNote{\textbf{(a)}\quad $e^{-0.15x^2}\cos(1.31x)$}
+   \else
+    \FormaImage{assets/left.pdf}{38mm}{对照图}
+    \FormaNote{\textbf{(a)}\quad 基线方法}
+   \fi
+  \column{.482\textwidth}
+   \ifdefined\MonoGallery
+    \FormaImage{assets/profile2.pdf}{38mm}{实验图}
+    \FormaNote{\textbf{(b)}\quad $e^{-0.15x^2}\cos(2.62x)$}
+   \else
+    \FormaImage{assets/right.pdf}{38mm}{实验图}
+    \FormaNote{\textbf{(b)}\quad 改进方法}
+   \fi
+ \end{columns}
+\end{frame}

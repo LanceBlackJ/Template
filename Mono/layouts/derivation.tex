@@ -1,0 +1,19 @@
+\begin{frame}{从欧氏距离到余弦相似度}
+ \begin{columns}[c,onlytextwidth]
+  \column{.61\textwidth}
+  {\Fsize{14}{19}
+   \(\displaystyle\begin{aligned}
+    \|\hat{\mathbf{x}}-\hat{\mathbf{y}}\|_2^2
+       &= (\hat{\mathbf{x}}-\hat{\mathbf{y}})^{\mathsf T}(\hat{\mathbf{x}}-\hat{\mathbf{y}})\\[7mm]
+       &\MonoStep{2}{= 1+1-2\hat{\mathbf{x}}^{\mathsf T}\hat{\mathbf{y}}}\\[7mm]
+       &\MonoStep{3}{=\boldsymbol{2-2s(\mathbf{x},\mathbf{y})}}
+   \end{aligned}\)
+  }
+  \column{.36\textwidth}
+   \FormaPoint{展开平方项}{先将两个非零向量单位化。}
+   \vspace{3.6mm}
+   \MonoStep{2}{\MonoCol{代入单位范数}{两个向量的平方范数都等于 $1$。}}
+   \vspace{3.6mm}
+   \MonoStep{3}{\MonoCol{用余弦相似度替换内积}{距离越小，余弦相似度越大。}}
+ \end{columns}
+\end{frame}

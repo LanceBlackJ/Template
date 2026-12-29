@@ -1,0 +1,12 @@
+\begin{frame}{注意力权重}
+ \begin{columns}[c,onlytextwidth]
+  \column{.435\textwidth}
+    {\Fhead\Fsize{15.3}{20}每个查询关注哪些键？\par}
+    \vspace{1.2mm}
+    \[ A=\operatorname{softmax}\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}\right) \]
+    \FormaNote{每行对应一个查询，每列对应一个键。\\圆的面积与权重成正比。}
+  \column{.493\textwidth}
+    \MonoGraph{attention}{注意力矩阵}
+ \end{columns}
+ \MonoCaption{每行权重之和为 1。}
+\end{frame}

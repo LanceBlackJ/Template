@@ -1,0 +1,20 @@
+\begin{frame}{算法与伪代码}
+ \begin{columns}[c,onlytextwidth]
+  \column{.598\textwidth}
+  {\Fhead 归一化检索\par}
+  \vspace{2.5mm}\Fline{.7pt}\vspace{1.5mm}
+  \renewcommand\arraystretch{1.47}
+  \begin{tabular}{@{}l@{\quad}l@{}}
+  \Fdin 01 & \textbf{输入}\quad 查询 $\mathbf q$，候选集 $X$，数量 $k$\\
+  \Fdin 02 & $\hat{\mathbf q}\gets\mathbf q/\|\mathbf q\|_2$\\
+  \Fdin 03 & \textbf{对每个} $\mathbf x_i\in X$\\
+  \Fdin 04 & \qquad $s_i\gets \hat{\mathbf q}^{\mathsf T}\mathbf x_i/\|\mathbf x_i\|_2$\\
+  \Fdin 05 & \textbf{返回}\quad 得分最高的 $k$ 个索引
+  \end{tabular}
+  \vspace{2mm}\Fline{.7pt}
+  \column{.329\textwidth}
+   \FormaPoint{输入条件}{查询和候选向量均非零，且维度相同。}
+   \vspace{5mm}
+   \MonoCol{计算量}{对 $n$ 个 $d$ 维向量打分需时 $O(nd)$，筛选开销另计。}
+ \end{columns}
+\end{frame}

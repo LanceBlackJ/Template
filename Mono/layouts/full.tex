@@ -1,0 +1,7 @@
+% 16:9 图片的左上角须留出白底空间。标题和公式可留空。
+\ifdefined\MonoGallery
+ \MonoFullImage{assets/wave.pdf}{径向衰减波}
+   {$z=2.67\,e^{-0.15r^2}\cos(2.62r)$}
+\else
+ \MonoFullImage{assets/full.pdf}{图像标题}{图注或公式}
+\fi

@@ -1,0 +1,40 @@
+# Plume Prism L | load with plt.style.use("charts/prism.mplstyle")
+# The first four series use redundant line styles to preserve meaning in print.
+axes.prop_cycle: cycler('color', ['7952DA','E64D93','478BE8','36BDBB','9296AD','171A40']) + cycler('linestyle', ['-','--','-.',':','--','-'])
+font.family: sans-serif
+font.sans-serif: Microsoft YaHei, Noto Sans CJK SC, PingFang SC, DejaVu Sans
+font.size: 11
+mathtext.fontset: stix
+figure.figsize: 6.3,3.65
+figure.facecolor: white
+axes.facecolor: white
+axes.labelcolor: 171A40
+axes.labelsize: 12
+axes.edgecolor: 9296AD
+axes.linewidth: 0.75
+axes.titleweight: bold
+axes.titlesize: 13
+axes.spines.top: False
+axes.spines.right: False
+axes.axisbelow: True
+axes.grid: True
+axes.grid.axis: y
+grid.color: E2E3EF
+grid.linewidth: 0.65
+lines.linewidth: 2.35
+lines.markersize: 5
+legend.frameon: False
+legend.fontsize: 10
+legend.handlelength: 2.8
+text.color: 171A40
+xtick.color: 555978
+ytick.color: 555978
+xtick.major.size: 3
+ytick.major.size: 0
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+figure.dpi: 140
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.06

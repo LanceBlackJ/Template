@@ -1,0 +1,89 @@
+% 星芒 II · 两款封面、总目录和收尾页
+\definecolor{Berry}{HTML}{AD1B63}
+\definecolor{Ocean}{HTML}{2953A8}
+\definecolor{Night}{HTML}{080C3B}
+\newcommand\Daylight{\includegraphics[width=16.02cm,height=9.02cm]{assets/daylight.png}}
+\newsavebox\PrismListBox
+\newcommand\FitList[4]{%
+ \ifcsname PlumeCount#1\endcsname
+  \sbox\PrismListBox{\PlumeList{#1}{#2}{#4}}%
+  \ifdim\dimexpr\ht\PrismListBox+\dp\PrismListBox\relax>#3
+    \resizebox*{!}{#3}{\usebox\PrismListBox}%
+  \else\usebox\PrismListBox\fi
+ \fi}
+\newcommand\PrismKicker[1]{{\Caps\bfseries\PlumeSize{7.9}{10.2}#1}}
+\newcommand\PrismLabel[1]{{\color{PlumeAccent}\PrismKicker{#1}}}
+\newcommand\PrismHair[1]{\tikz[baseline=-.35ex]{\shade[left color=Rose,middle color=PlumeAccent,right color=Azure](0,0) rectangle (#1,.027);}}
+\newcommand\PrismTop{\ifPlumeShowLogo\PlumeMark{6mm}\else\LMark{9.2mm}{white}{Halo}{Ice}\fi\hspace{1.05em}\PlumeEvent\hspace{1em}{\color{Lilac}\Caps\bfseries\PlumeSize{7.45}{9.4}\PrismEventEN}}
+\newsavebox\PrismCoverBox
+\newcommand\PrismTitleText[1]{%
+  \sbox\PrismCoverBox{\parbox{7.16cm}{\raggedright\PrismFace\PlumeSize{#1}{38}\inserttitle}}%
+  \ifdim\dimexpr\ht\PrismCoverBox+\dp\PrismCoverBox\relax>26mm
+    \sbox\PrismCoverBox{\parbox{7.16cm}{\raggedright\PrismFace\PlumeSize{23}{27}\inserttitle}}%
+  \fi
+  \ifdim\dimexpr\ht\PrismCoverBox+\dp\PrismCoverBox\relax>28mm
+    \resizebox*{!}{28mm}{\usebox\PrismCoverBox}%
+  \else\usebox\PrismCoverBox\fi}
+\setbeamertemplate{title page}{\Surface{%
+ \node at (8,4.5){\PrismImage};
+ \node[anchor=west,text=white,font=\PlumeSize{8.4}{11}] at (.99,8.08){\PrismTop};
+ \node[anchor=south west,text=white] (ct) at (1.19,4.47){\PrismTitleText{34}};
+ \draw[Halo,line width=1pt] ([xshift=3.9mm,yshift=2mm]ct.north west)--([xshift=-2mm,yshift=2mm]ct.north west)--([xshift=-2mm,yshift=-3.8mm]ct.north west);
+ \node[anchor=north west,text width=6.61cm,align=left,text=Lilac,font=\PlumeRoman\itshape\PlumeSize{16.15}{18}] at (1.28,4.11){\insertsubtitle};
+ \shade[left color=Halo,middle color=Lilac,right color=Ice] (1.05,1.97) rectangle (4.89,1.986);
+ \Glint{4.9,1.98}{.134}{fill=Ice}
+ \node[anchor=west,text=white,font=\PlumeSize{10.4}{12}] at (1.05,1.45){\textbf{\insertauthor}\hspace{1em}{\color{Lilac}\insertinstitute}};
+ \node[anchor=west,text=Lilac,font=\Caps\PlumeSize{8.4}{11}] at (1.06,.88){\CoverDate};
+}}
+\newcommand\PrismLightCover{%
+ \begin{frame}[plain]
+ \Surface{
+  \node at (8,4.5){\Daylight};
+  \node[text=PlumeAccent] at (8,7.59){\ifPlumeShowLogo\PlumeMark{6mm}\else\LMark{8.2mm}{PlumeInk}{Rose}{Azure}\fi\enspace\PrismKicker{\PrismEventEN}};
+  \node[anchor=south,text width=12.3cm,align=center,text=PlumeInk,font=\PrismFace\PlumeSize{29}{34}] at (8,4.78){\inserttitle};
+  \node[anchor=north,text width=11.8cm,align=center,text=PlumeAccent,font=\PlumeRoman\itshape\PlumeSize{14.4}{17}] at (8,4.49){\insertsubtitle};
+  \shade[left color=Rose,right color=Azure](7.46,3.30) rectangle (8.54,3.32);
+  \node[text=PlumeInk,font=\PlumeSize{10}{12}] at (8,2.64){\PAuthor};
+  \node[text=PlumeSub,font=\Caps\PlumeSize{8.45}{11}] at (8,2.04){\CoverDate};
+ }
+ \end{frame}}
+\newcommand\PrismContents{%
+ \begin{frame}[plain]\Surface{
+  \fill[Ivory] (0,0) rectangle(16,9);
+  \begin{scope}
+   \clip(0,0)--(4.39,0)--(6.74,9)--(0,9)--cycle;
+   \node at (-.05,4.5){\PrismImage};
+   \fill[Night,opacity=.54] (0,0) rectangle (7,9);
+  \end{scope}
+  \node[anchor=west,text=white,font=\PrismFace\PlumeSize{29}{35}] at (.9,5.03){目录};
+  \node[anchor=west,text=white,font=\PlumeRoman\itshape\PlumeSize{15}{18}] at (1,4.03){Contents};
+  \node[anchor=west,text=white,font=\PlumeSize{8.45}{11}] at (1,.73){\PageHome};
+  \node[anchor=west,text=PlumeSub,font=\PlumeSize{8}{11}] at (7.26,8.1){\PlumeEvent};
+  \node[anchor=east,text=PlumeSub,font=\Caps\PlumeSize{8.35}{11}] at (15.03,8.1){\CoverDate};
+  \ifcsname PlumeCount0\endcsname
+   \pgfmathtruncatemacro{\Nshow}{min(8,\TotalSec)}
+   \pgfmathsetmacro{\dy}{min(1.44,6.2/\Nshow)}
+   \foreach \k in {1,...,\Nshow}{
+    \pgfmathsetmacro{\yp}{4.59+(\Nshow*.5+.5-\k)*\dy}
+    \node[anchor=west,text=PlumeAccent,font=\PlumeRoman\itshape\PlumeSize{14}{17}] at (7.23,\yp){\GoSec{\k}{\ifcsname PrismAppendixStart\endcsname\ifnum\csname toSec\k\endcsname=\PrismAppendixStart\relax A\else\PlumeNo{\k}\fi\else\PlumeNo{\k}\fi}};
+    \node[anchor=west,text=PlumeInk,font=\bfseries\PlumeSize{11.6}{14}] at (8.54,\yp){\GoSec{\k}{\GoTitle{\k}}};
+    \node[anchor=east,text=PlumeSub,font=\PlumeSize{8.7}{11}] at (15.03,\yp){\GoSec{\k}{\PlumeNo{\csname firstPage\k\endcsname}\enspace$\nearrow$}};
+    \draw[PlumeLine,line width=.38pt](7.26,{\yp-.46*\dy})--(15.03,{\yp-.46*\dy});
+   }
+   \ifnum\TotalSec>8\relax\node[anchor=west,text=PlumeSub,font=\small] at (7.26,.64){前八节，共 \TotalSec\ 节};\fi
+  \fi
+  \node[anchor=east,text=PlumeSub,font=\PlumeSmall] at (15.03,.7){\PageNum};
+ }\end{frame}}
+\newcommand\PrismEnd[2]{%
+ \begin{frame}[plain]\hypertarget{discussion}{}\PrismRecord{答疑与讨论}\Surface{
+  \node at (8,4.5){\Daylight};
+  \node at (8,6.76){\LMark{10mm}{PlumeInk}{Rose}{Azure}};
+  \node[text=PlumeInk,font=\PrismFace\PlumeSize{30}{34}] at (8,5.13){#1};
+  \node[text=PlumeAccent,font=\PlumeRoman\itshape\PlumeSize{14.2}{18}] at (8,4.09){#2};
+  \node[text=PlumeSub,font=\PlumeSize{9.5}{12}] at (8,2.53){\PAuthor};
+  \ifcsname PrismAppendixStart\endcsname
+  \node[anchor=west,text=PlumeAccent,font=\PlumeSize{8.7}{11}] at (.89,1.22){\hyperlink{Navigation\PrismAppendixStart}{补充材料 $\nearrow$}};
+  \fi
+  \node[anchor=west,text=PlumeSub,font=\PlumeSize{8.45}{11}] at (.89,.66){\hyperlink{Navigation1}{$\leftarrow$ \quad 返回首页}};
+ }\end{frame}}
+\input{elements.tex}

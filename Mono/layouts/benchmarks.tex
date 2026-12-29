@@ -1,0 +1,28 @@
+% 每行填写数据集名称、基线准确率、本文准确率，数值采用百分制。
+\begin{frame}{不同数据集上的准确率}
+ \centering
+ \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \path[use as bounding box](0,-.45) rectangle (13.95,4.5);
+  \node[anchor=west] at (0,4.16){\Fhead 数据集};
+  \node[anchor=east] at (3.78,4.16){\Fhead 基线};
+  \node[anchor=east] at (5.72,4.16){\Fhead 本文};
+  \node[anchor=east] at (13.95,4.16){\Fhead 差值\enspace{\Fsmall (百分点)}};
+  \foreach \t in {0,50,100}
+   \node at ({6.56+4.29*\t/100},4.16){\Fsmall\t\%};
+  \draw[line width=.85pt](0,3.72)--(13.95,3.72);
+  \draw[line width=.85pt](0,-.12)--(13.95,-.12);
+  \ifdefined\MonoGallery
+    \MonoResultRow{1}{数据集 A}{72.3}{84.6}
+    \MonoResultRow{2}{数据集 B}{58.7}{78.4}
+    \MonoResultRow{3}{数据集 C}{89.1}{85.2}
+    \MonoResultRow{4}{数据集 D}{45.8}{70.0}
+  \else
+    % 将两个空参数换成数值，例如 \MonoResultRow{1}{数据集 A}{72.3}{84.6}
+    \MonoResultRow{1}{数据集 A}{}{}
+    \MonoResultRow{2}{数据集 B}{}{}
+    \MonoResultRow{3}{数据集 C}{}{}
+    \MonoResultRow{4}{数据集 D}{}{}
+  \fi
+ \end{tikzpicture}\par
+ \raggedright\MonoCaption{空心圆表示基线，实心圆表示本文方法。差值为本文准确率减去基线准确率。}
+\end{frame}

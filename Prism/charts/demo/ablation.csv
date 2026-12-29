@@ -1,0 +1,5 @@
+Method,Accuracy (%)
+Full,91.8
+Without A,85.6
+Without B,79.3
+Without A + B,73.2

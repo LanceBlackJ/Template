@@ -1,0 +1,9 @@
+\begin{frame}{推导过程与适用条件}
+ \TDerive{\mathcal L(\theta)=\tfrac12\|X\theta-y\|^2}{目标函数}{说明变量、已知条件和优化目标。}
+ \par\vspace{1.85mm}{\color{Sea!22}\hrule height .45pt}\vspace{1.85mm}
+ \TDerive{\nabla_\theta\mathcal L=X^\top(X\theta-y)}{关键变换}{写出使用的恒等式或近似条件。}
+ \par\vspace{1.85mm}{\color{Sea!22}\hrule height .45pt}\vspace{1.85mm}
+ \TDerive{\theta^\star=(X^\top X)^{-1}X^\top y}{求解条件}{这里假设 $X$ 满列秩，因而 $X^\top X$ 可逆。}
+ \vspace{3mm}
+ \TStrip{用一句话解释最后一行公式的含义。}
+\end{frame}

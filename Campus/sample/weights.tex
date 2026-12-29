@@ -1,0 +1,22 @@
+\par{\centering
+\resizebox{.97\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,inner sep=0pt,font=\TS{7.9}{9.5},text=Slate]
+ \foreach \a in {0,25,50,75,100}{
+  \draw[Sea!16,line width=.42pt](0,{.0345*\a})--(6.08,{.0345*\a});
+  \node[anchor=east] at (-.11,{.0345*\a}){\a\%};}
+ \foreach \x/\n in {.76/A,2.28/B,3.8/C,5.32/D}{\node at (\x,-.21){\n};}
+\fill[Deep](0.280,0) rectangle(0.570,2.9841);
+\fill[Deep](1.800,0) rectangle(2.090,0.4039);
+\fill[Deep](3.320,0) rectangle(3.610,0.0547);
+\fill[Deep](4.840,0) rectangle(5.130,0.0074);
+\fill[Bright](0.615,0) rectangle(0.905,2.2215);
+\fill[Bright](2.135,0) rectangle(2.425,0.8172);
+\fill[Bright](3.655,0) rectangle(3.945,0.3006);
+\fill[Bright](5.175,0) rectangle(5.465,0.1106);
+\fill[Foam](0.950,0) rectangle(1.240,1.5699);
+\fill[Foam](2.470,0) rectangle(2.760,0.9522);
+\fill[Foam](3.990,0) rectangle(4.280,0.5775);
+\fill[Foam](5.510,0) rectangle(5.800,0.3503);
+ \foreach \col/\yy/\t in {Deep/3.10/0.5,Bright/2.73/1,Foam/2.36/2}{
+  \fill[\col] (4.52,\yy)rectangle ++(.28,.19);
+  \node[anchor=west] at (4.94,{\yy+.095}){\textbf{T} = \t};}
+\end{tikzpicture}}\par}

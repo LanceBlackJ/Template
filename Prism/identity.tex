@@ -1,0 +1,57 @@
+% Personal mark. Coordinates are independent of installed fonts.
+\newcommand\PrismInitial{L}
+\newcommand\PrismLetterL{L}
+\newcommand\LMark[4]{%
+ \raisebox{-.315\height}{\resizebox{!}{#1}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,baseline=0pt]
+   \ifx\PrismInitial\PrismLetterL
+    \path[fill=#2] (.027,.092)
+      .. controls (.133,.123) and (.167,.134) .. (.196,.242)
+      --(.364,.857) .. controls (.39,.957) and (.33,.975) .. (.247,.976)
+      --(.255,1.006)--(.711,1.006)--(.704,.976)
+      .. controls (.605,.971) and (.57,.948) .. (.541,.853)
+      --(.376,.246) .. controls (.354,.164) and (.37,.153) .. (.427,.141)
+      .. controls (.633,.099) and (.776,.207) .. (.921,.454)
+      --(.958,.443)--(.809,.068)
+      .. controls (.587,.109) and (.24,.059) .. (.016,.055)--cycle;
+    \Glint{.89,.797}{.25}{top color=#3,bottom color=#4}
+   \else
+    \node[anchor=west,inner sep=0pt,text=#2,font=\PlumeRoman\itshape\bfseries\Huge] (init) at (0,.54){\PrismInitial};
+    \begin{scope}[shift={(init.east)}]
+     \Glint{.22,.2}{.25}{top color=#3,bottom color=#4}
+    \end{scope}
+   \fi
+  \end{tikzpicture}}}}
+\newif\ifPrismHalo \PrismHalotrue
+\newif\ifPrismTrail \PrismTrailtrue
+\newif\ifPrismAppendix \PrismAppendixfalse
+\newcommand\PrismNav{%
+ \tikz[baseline=-.09cm]{\ifPrismTrail\ifnum\TotalSec>1\relax
+ \ifnum\TotalSec<10\relax
+ %
+   \foreach \j in {1,...,\TotalSec}{
+    \pgfmathsetmacro{\xj}{.286*\j}
+    \ifnum\j=\value{section}\relax
+      \Glint{\xj,0}{.106}{top color=Rose,bottom color=Azure}
+    \else
+      \ifnum\j<\value{section}\relax
+       \fill[PlumeAccent!65](\xj,0) circle(.036);
+      \else
+       \draw[PlumeAccent!45,line width=.38pt](\xj,0) circle(.036);
+      \fi
+    \fi
+   }\fi\fi\fi}}
+\setbeamercolor{frametitle}{fg=PlumeInk,bg=}
+% Letter A for the first backup section.
+\newcommand\PrismLetter{%
+ \begin{scope}[even odd rule]
+ \clip (1.36,2.60)--(3.74,6.40)--(4.94,6.40)--(5.95,2.60)--(4.82,2.60)--(4.61,3.45)--(3.02,3.45)--(2.55,2.60)--cycle
+ (3.43,4.19)--(4.16,5.54)--(4.47,4.19)--cycle;
+ \node at (.38,4.44){\PrismImage};
+ \end{scope}}
+\newcommand\PrismBackup{%
+ \pdfstringdefDisableCommands{\def\translate##1{##1}}\appendix
+ \immediate\write\csname @auxout\endcsname{\string\gdef\string\PrismAppendixStart{\arabic{page}}}
+ \PrismAppendixtrue
+ \PlumeSection{补充材料}{Appendix}
+ \PrismAppendixfalse\renewcommand\SecNo{A}}

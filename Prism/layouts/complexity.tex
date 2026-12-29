@@ -1,0 +1,16 @@
+\begin{PrismSoft}{计算量与存储开销}
+ \ScienceTag{SINGLE-HEAD ATTENTION}
+ \vspace{3.3mm}
+ \renewcommand\arraystretch{1.5}
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+  \toprule
+  运算 & 矩阵乘法 & 标量乘法次数 & 输出元素数\\
+  \midrule
+  查询投影 & $X W_Q$ & $n d^2$ & $nd$\\
+  注意力打分 & $QK^\mathsf{T}$ & $n^2d$ & \PlumeKey{$n^2$}\\
+  加权汇总 & $AV$ & $n^2d$ & $nd$\\
+  \bottomrule
+ \end{tabular*}
+ \vspace{4mm}
+ \ScienceText{设序列长度为 $n$，输入和投影维度均为 $d$。按稠密矩阵乘法计数，仅列出表中三步。}
+\end{PrismSoft}

@@ -1,0 +1,45 @@
+% 外观参数在 main.tex 开头。缺少校徽底纹素材时，A 自动使用 B。
+% 切换机构时只改下一行末尾的 dut。选项为 dut、school、lab、custom。
+\providecommand{\ActiveInstitution}{dut}
+
+% 自定义机构：先在上面选 custom，再填写下列字段。标志文件放在 brand/。
+% 颜色是六位十六进制值，不带井号。可只设 primary。logoWhite 留空则使用白字机构名。
+\TideProfile{custom}{
+ name       = {学校或机构全称},
+ english    = {University or Research Institute},
+ short      = {机构简称},
+ primary    = {27477A},
+ logo       = {},
+ logoWhite  = {},
+ mode       = auto
+}
+
+% 预设一：保留原大工版的配色及校标透明留边校正。
+\TideProfile{dut}{
+ name={大连理工大学}, english={Dalian University of Technology}, short={大连理工大学},
+ primary=074A94, deep=083565, bright=197DC2, foam=77C6E6, mist=EAF4FA,
+ ink=16283A, slate=47637D,
+ logo={brand/dut-blue.png}, logoWhite={brand/dut-white.png}, mode=wordmark,
+ seal={brand/vector-blue.pdf},sealWhite={brand/vector-white.pdf},sealTrim={0bp 0bp 207.87bp 0bp},
+ trim={0bp 13bp 48bp 0bp}, trimWhite={0bp 8bp 27bp 1bp}
+}
+
+% 以下两套配色使用文字示例，不含虚构标志。
+\TideProfile{school}{
+ name={学校名称}, english={University Name}, short={学校名称},
+ primary=076559, deep=073E3C, bright=138B80, foam=74D0BC,
+ mode=text
+}
+\TideProfile{lab}{
+ name={先进材料与智能制造联合研究中心},
+ english={Joint Research Center for Advanced Materials and Intelligent Manufacturing},
+ short={先进材料联合研究中心}, primary=842C48, bright=B74C62,
+ mode=text
+}
+
+\TideUse{\ActiveInstitution}
+% logo 与 logoWhite 支持 PDF、PNG、JPG，建议去除多余留白。
+% mode 可选 auto 自动判断、wordmark 完整横标、emblem 徽章配文字、text 纯文字。
+% 保留新配置时，复制一个完整的 TideProfile 段到 TideUse 之前，并更改标识名。
+
+% \TideProgressfalse  % 取消注释可隐藏页码旁的进度线。

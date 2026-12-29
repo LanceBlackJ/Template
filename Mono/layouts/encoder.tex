@@ -1,0 +1,32 @@
+\begin{frame}{Transformer 编码层}
+ \centering
+ \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=.8pt,
+  op/.style={fill=black,text=white,minimum height=.93cm,inner sep=0pt,minimum width=2cm,font=\bfseries\small},
+  norm/.style={draw=black,minimum height=.93cm,inner sep=0pt,minimum width=1.5cm,font=\small},
+  add/.style={circle,draw=black,minimum size=.72cm,inner sep=0pt}]
+ \path[use as bounding box](-.32,-1.65) rectangle(13.38,2.1);
+ \node (x) at (0,0) {$X$};
+ \node[norm] (n) at (1.91,0) {归一化};
+ \node[op] (a) at (4.13,0) {多头注意力};
+ \node[add] (h) at (6.17,0) {$+$};
+ \draw[->] (x)--(n);\draw[->] (n)--(a);\draw[->] (a)--(h);
+ \fill (.63,0) circle (1.55pt);
+ \draw[->] (.63,0)--(.63,1.39)--(6.17,1.39)--(h);
+ \node at (3.4,1.78) {\small 残差连接};
+ \node at (6.17,-.8) {$H$};
+ \MonoStep{2}{
+ \node[norm] (m) at (7.91,0) {归一化};
+ \node[op] (b) at (10.12,0) {前馈网络};
+ \node[add] (z) at (12.03,0) {$+$};
+ \node (y) at (13.10,0) {$Y$};
+ \draw[->] (h)--(m);\draw[->] (m)--(b);\draw[->] (b)--(z);\draw[->] (z)--(y);
+ \fill (6.84,0) circle (1.55pt);
+ \draw[->] (6.84,0)--(6.84,1.39)--(12.03,1.39)--(z);
+ \node at (9.44,1.78) {\small 残差连接};}
+ \end{tikzpicture}\par
+ \begin{columns}[c,onlytextwidth]
+ \column{.49\textwidth}\centering $H=X+\operatorname{MHA}(\operatorname{LN}(X))$
+ \column{.49\textwidth}\centering \MonoStep{2}{$Y=H+\operatorname{FFN}(\operatorname{LN}(H))$}
+ \end{columns}
+ \FormaNote{Pre-LN 结构，省略 Dropout。}
+\end{frame}

@@ -1,0 +1,52 @@
+% !TeX program = xelatex
+% Prism · 星芒学术汇报模板
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Plume}
+\input{settings}
+
+\title[短标题]{汇报标题}
+\subtitle{English Title} % 可留空
+\author{姓名}
+\institute{单位}
+\date[\the\year.\PlumeNo{\the\month}.\PlumeNo{\the\day}]{\today}
+
+\begin{document}
+
+% 两款封面任选其一
+\PlumeCover
+% \PrismLightCover
+% \PrismContents
+
+\PlumeSection{章节标题}{Section Title}
+\begin{frame}{页面标题}
+  % 在这里填写正文，或用下方的版式替换这个 frame。
+\end{frame}
+
+% 取消需要的版式行首的百分号，再到对应文件里填内容。
+% \input{layouts/brief}
+% \input{layouts/transformer}
+% \input{layouts/attention}
+% \input{layouts/neural}
+% \input{layouts/complexity}
+% \input{layouts/loss}
+% \input{layouts/confusion}
+% \input{layouts/ablation}
+% \input{layouts/models}
+% \input{layouts/inspection}
+% \input{layouts/question}
+% \input{layouts/model}
+% \input{layouts/derivation}
+% \input{layouts/comparison}
+% \input{layouts/definition}
+% \input{layouts/theorem}
+% \input{layouts/code}
+% \input{layouts/network}
+% \input{layouts/curve}
+% \input{layouts/results}
+% \input{layouts/references}
+% \input{layouts/conclusion}
+% \PrismEnd{谢谢聆听}{Questions \& Discussion}
+% 使用附录时一并启用上方答疑页，以便点击返回。
+% \PrismBackup
+% \input{layouts/backup}
+\end{document}

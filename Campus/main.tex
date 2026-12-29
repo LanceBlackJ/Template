@@ -1,0 +1,38 @@
+% !TeX program = xelatex
+% Campus · 学校与机构学术汇报模板
+\documentclass[aspectratio=169,9pt]{beamer}
+\usetheme{Tide}
+\input{institution}
+
+% 外观参数。通常只改第一行，保存后用 XeLaTeX 编译。
+% A 每行建议约 10 个汉字，B、C 约 15 个。长标题用 \TideBreak{} 分行。
+\TideFinish{A}            % A 校徽刻纹 / B 弧形锦纹 / C 秩序柱廊
+\TideEndFinish{same}      % 答疑页：same 跟随封面，也可指定 A、B、C
+\TidePatternStrength{100} % 封面与答疑页纹样浓度，0–150，0 隐藏，100 原版
+\TideHeaderStrength{100}  % 正文页眉纹样浓度，0–150，0 隐藏，100 原版
+
+% 方括号内的短标题出现在正文左下角。英文标题分行用 \TideEnBreak{}。
+\title[研究短标题]{中文学术汇报标题}
+\subtitle{English Title of Your Presentation}
+\author{汇报人姓名}
+\institute{学院或课题组}
+\date{\the\year 年 \the\month 月}
+
+\begin{document}
+\TCover
+% 正文按放映顺序排列。新增页取消行首百分号即可启用。插图放入 figures/。
+\input{layouts/problem}   % 研究背景与问题
+% \input{layouts/workflow}   % 三阶段流程
+\input{layouts/method}   % 研究方法
+% \input{layouts/derivation}   % 逐步推导
+% \input{layouts/pair}   % 双图对照
+\input{layouts/evidence}   % 实验结果与分析
+% \input{layouts/matrix}   % 全宽对比表
+% \input{layouts/focus}   % 关键指标与证据
+\input{layouts/summary}   % 总结与展望
+% 增加普通页面时可直接使用下面的写法。
+% \begin{frame}{页面标题}
+%  \TPart{小标题}{正文内容}
+% \end{frame}
+\TEnd{谢谢聆听}{Questions and Discussion}
+\end{document}

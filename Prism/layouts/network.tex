@@ -1,0 +1,21 @@
+\begin{frame}{模型结构与残差连接}
+ \centering
+ \begin{tikzpicture}
+  \PrismLayer{inlet}{Ocean}{0}{输入}
+  \PrismLayer{core}{PlumeAccent}{3.49}{特征变换}
+  \PrismLayer{head}{Berry}{7}{线性映射}
+  \node[circle,draw=PlumeAccent,inner sep=1.45mm,text=PlumeAccent,font=\large] (add) at (9.49,0){$+$};
+  \node[text=PlumeInk,font=\bfseries\small] (outlet) at (11.2,0){输出};
+  \PrismFlow{inlet}{core}
+  \PrismFlow{core}{head}
+  \PrismFlow{head}{add}
+  \PrismFlow{add}{outlet}
+  \draw[PlumeAccent,line width=.65pt,-{Stealth[length=1.8mm]}]
+    (inlet.north)--(0,1.53)--node[above,font=\small]{恒等映射} (9.49,1.53)--(add.north);
+  \node[text=PlumeSub] at (0,-1.04){$x$};
+  \node[text=PlumeSub] at (7,-1.04){$F(x)$};
+  \node[text=PlumeSub] at (11.2,-1.04){$x+F(x)$};
+ \end{tikzpicture}
+ \par\vspace{4mm}
+ \PlumeNote{可编辑结构图。残差相加时，两支输出的形状应一致。}
+\end{frame}

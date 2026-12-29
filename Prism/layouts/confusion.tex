@@ -1,0 +1,13 @@
+\begin{frame}{分类结果与混淆矩阵}
+ \begin{columns}[c,onlytextwidth]
+  \column{.5\textwidth}
+   \SciencePlot{confusion}{48mm}{混淆矩阵}
+  \column{.427\textwidth}
+   \ScienceTag{ACCURACY}\vspace{2.5mm}
+   \HighlightValue{PlumeAccent}{\ScienceValue{Accuracy}\%}
+   \vspace{1.8mm}\textbf{总体准确率}
+   \ScienceLine
+   \ScienceText{行是真实类别，列是预测类别。\\对角线上的数字是正确分类的数量。}
+ \end{columns}
+ \PlotCaption{共 \ScienceValue{Samples} 个样本。单元格显示计数，颜色深浅按行内占比计算。}
+\end{frame}

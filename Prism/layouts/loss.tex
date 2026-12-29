@@ -1,0 +1,13 @@
+\begin{PrismNight}{训练与验证损失}
+ \begin{columns}[c,onlytextwidth]
+  \column{.653\textwidth}
+   \SciencePlot{loss}{45mm}{训练与验证曲线}
+  \column{.294\textwidth}
+   \ScienceTag{VALIDATION}\vspace{3mm}
+   \HighlightValue{Halo}{\ScienceValue{MinLoss}}
+   \vspace{1.3mm}\textbf{最低验证损失}
+   \ScienceLine
+   \ScienceText{首次出现于第 \ScienceValue{MinEpoch} 轮}
+ \end{columns}
+ \PlotCaption{实线代表训练集，虚线代表验证集。圆点标记验证损失最低的位置。}
+\end{PrismNight}

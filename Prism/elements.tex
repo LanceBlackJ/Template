@@ -1,0 +1,50 @@
+% 放入指定图片会自动替换占位区。括号线只在没有文件时出现。
+\newcommand\PrismFigure[3]{%
+ \noindent\begin{minipage}[c][#2][c]{\linewidth}\centering
+ \IfFileExists{#1}{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}}{%
+ \begin{tikzpicture}[x=\linewidth,y=#2]
+  \path[use as bounding box] (0,0) rectangle (1,1);
+  \shade[left color=Rose!4,middle color=PlumeAccent!6,right color=Azure!7](.002,.004) rectangle (.998,.996);
+  \draw[PlumeAccent!58,line width=.55pt] (.002,.02)--(.002,.004)--(.025,.004)
+   (.002,.98)--(.002,.996)--(.025,.996) (.975,.996)--(.998,.996)--(.998,.98)
+   (.975,.004)--(.998,.004)--(.998,.02);
+  \node[inner sep=0,text=PlumeSub,font=\small] at (.5,.5){#3};
+ \end{tikzpicture}}\end{minipage}\par}
+\newcommand\FigCap[2]{\vspace{.55em}\par{\small\color{PlumeAccent}\bfseries #1\quad{\mdseries\color{PlumeSub}#2}\par}}
+\newcommand\BigIdea[1]{{\PrismFace\PlumeSize{20}{26}#1\par}}
+\newcommand\SideHead[2]{{\PlumeRoman\itshape\PlumeSize{13}{15}\color{PlumeAccent}#1}\quad{\bfseries#2}\par}
+\newcommand\EditorialRow[3]{%
+ \begin{columns}[c,onlytextwidth]
+  \column{.095\textwidth}{\PlumeRoman\itshape\PlumeSize{18}{21}\color{PlumeAccent}#1}
+  \column{.275\textwidth}{\bfseries #2}
+  \column{.57\textwidth}{\color{PlumeSub}#3}
+ \end{columns}\par\vspace{2.6mm}\PlumeRule\vspace{3.1mm}}
+\newcommand\PrismPanel[3]{%
+ \begin{minipage}{\linewidth}
+ {\PlumeRoman\itshape\PlumeSize{20}{23}\color{#1}#2\par}
+ \vspace{1.6mm}\PlumeRule\vspace{3.3mm}
+ {\bfseries\PlumeSize{12}{15}#3\par}
+ \end{minipage}\par\vspace{2mm}}
+\newcommand\PrismMath[1]{\begingroup\setlength{\fboxsep}{3mm}\noindent
+ \colorbox{PlumeAccent!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\large\color{PlumeInk}$\displaystyle #1$}}\par\endgroup}
+\newcommand\StarRule{\par\medskip\PlumeRule\vspace{3mm}}
+\newcommand\PrismRecord[1]{%
+ \ifnum\value{section}>0\relax
+  \immediate\write\csname @auxout\endcsname{\string\PlumeStore{\arabic{section}}{\arabic{framenumber}}{\arabic{page}}{\unexpanded{#1}}}%
+ \fi}
+\newcommand\DeepText[3]{%
+ \begin{frame}[plain]\PrismRecord{关键观点}
+ \Surface{
+  \node at (8,4.5){\PrismImage};
+  \fill[Night,opacity=.72] (0,0) rectangle (16,9);
+  \node[anchor=west,text=Lilac,font=\PlumeSize{8.6}{10}] at (1,8.09){\PageHome};
+  \node[anchor=east,text=white,font=\PlumeSize{8}{10}] at (15,8.09){\SecNo\quad\insertsectionhead};
+  \node[text=Halo] at (8,6.23){\PrismKicker{#1}};
+  \node[align=center,text width=12.9cm,text=white,font=\PrismFace\PlumeSize{22}{29}] at (8,4.66){#2};
+  \node[align=center,text width=12cm,text=Lilac,font=\PlumeSize{10.7}{14}] at (8,3.21){#3};
+  \Glint{8,2.24}{.15}{top color=Halo,bottom color=Ice}
+  \node[anchor=east,text=white,font=\PlumeSize{7.5}{10}] at (15,.65){\PageNum};
+ }\end{frame}}
+
+\newcommand\PrismCell[1]{\begin{minipage}[c]{3.48cm}\PrismFigure{assets/#1.png}{17.2mm}{#1}\end{minipage}}
+\newcommand\PrismDiscussion[2]{\PrismHair{1.1}\hspace{.9em}\PlumeKey{#1}\quad #2}

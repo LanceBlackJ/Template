@@ -1,0 +1,69 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Plume}
+\input{settings}
+
+\title[短标题]{汇报标题}
+\subtitle{English Title} % 可留空
+\author{姓名}
+\institute{单位}
+\date[\the\year.\PlumeNo{\the\month}.\PlumeNo{\the\day}]{\today}
+
+\newcommand\PrismGallery{}
+\begin{document}
+
+% 纯版式预览。下列两款封面在正式汇报中选一款。
+\PlumeCover
+\PrismLightCover
+\PrismContents
+
+\PlumeSection{研究背景}{Background}
+\input{layouts/question}
+\input{layouts/columns}
+\input{layouts/literature}
+\input{layouts/brief}
+\input{layouts/keypoint}
+
+\PlumeSection{模型与方法}{Methods}
+\input{layouts/model}
+\input{layouts/process}
+\input{layouts/figure}
+\input{layouts/derivation}
+\input{layouts/algorithm}
+
+\PlumeSection{理论与实现}{Theory and implementation}
+\input{layouts/definition}
+\input{layouts/theorem}
+\input{layouts/code}
+\input{layouts/network}
+\input{layouts/curve}
+
+\PlumeSection{网络结构}{Model architecture}
+\input{layouts/neural}
+\input{layouts/transformer}
+\input{layouts/attention}
+\input{layouts/complexity}
+
+\PlumeSection{实验与分析}{Experiments}
+\input{layouts/comparison}
+\input{layouts/grid}
+\input{layouts/results}
+\input{layouts/table}
+\input{layouts/metrics}
+
+\PlumeSection{量化评估}{Evaluation}
+\input{layouts/loss}
+\input{layouts/confusion}
+\input{layouts/ablation}
+\input{layouts/models}
+\input{layouts/inspection}
+
+\PlumeSection{总结与讨论}{Discussion}
+\input{layouts/timeline}
+\input{layouts/summary}
+\input{layouts/conclusion}
+\input{layouts/references}
+\PrismEnd{谢谢聆听}{Questions \& Discussion}
+\PrismBackup
+\input{layouts/backup}
+\end{document}

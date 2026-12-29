@@ -1,0 +1,5 @@
+model,accuracy
+Full,92.1
+w/o A,85.4
+w/o B,80.8
+Baseline,74.2

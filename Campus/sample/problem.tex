@@ -1,0 +1,15 @@
+\begin{frame}{同一组分数，不同的注意力分布}
+ \begin{columns}[c,onlytextwidth]
+ \column{.447\textwidth}
+  \TPart{研究问题}{四项得分为 $(2,1,0,-1)$。改变温度 $T$，最高分项能分到多少权重？}
+  \vspace{3mm}
+  \THead{归一化权重}
+  {\TS{12.2}{16}\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\[\displaystyle p_i(T)=\frac{\exp(s_i/T)}{\sum_{j=1}^4\exp(s_j/T)}\]}
+  \TText{其中 $s_i$ 是第 $i$ 项的匹配分数，$T>0$。}
+ \column{.491\textwidth}
+  \input{sample/weights}
+  \TCap{四个候选项在不同温度下的权重}
+ \end{columns}
+ \vspace{2mm}
+ \TStrip{温度改变了权重的\textbf{集中程度}，四个候选项的排序保持不变。}
+\end{frame}

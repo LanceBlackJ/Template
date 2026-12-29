@@ -1,0 +1,15 @@
+\begin{frame}{从分数差到权重比}
+ \TText{比较前两个候选项。它们的分数相差 1，计算权重比时，归一化分母可以约去。}
+ \vspace{4.5mm}
+ \TStrip{\TS{13}{17}$\displaystyle\frac{p_1(T)}{p_2(T)}=\frac{\exp(s_1/T)}{\exp(s_2/T)}
+ =\exp\!\left(\frac{s_1-s_2}{T}\right)=\exp(1/T)$}
+ \vspace{6mm}
+ \begin{columns}[T,onlytextwidth]
+ \column{.467\textwidth}
+  \TPart{低温放大权重差距}{当 $T=0.5$ 时，权重比为 \textbf{7.39}。第一项获得了约 86.5\% 的权重。}
+ \column{.467\textwidth}
+  \TPart{高温缩小权重差距}{当 $T=2$ 时，权重比为 \textbf{1.65}。第一项的权重降至约 45.5\%。}
+ \end{columns}
+ \vspace{5mm}
+ \TCap{数值由给定分数直接计算，保留两位小数。}
+\end{frame}

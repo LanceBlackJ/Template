@@ -1,0 +1,13 @@
+\begin{PrismNight}{注意力权重}
+ \begin{columns}[c,onlytextwidth]
+  \column{.467\textwidth}
+   \ScienceTag{SELF-ATTENTION}\vspace{3mm}
+   \ScienceTitle{每个查询如何分配权重？}
+   \vspace{3mm}
+   \[ A=\operatorname{softmax}\!\left(\frac{QK^\mathsf{T}}{\sqrt{d_k}}\right) \]
+   \ScienceText{每行是一个查询，每列是一个键。\ifPrismDark 浅色\else 深色\fi 表示较高的权重。}
+  \column{.48\textwidth}
+   \SciencePlot{attention}{49mm}{注意力热力图}
+ \end{columns}
+ \PlotCaption{对缩放后的分数逐行计算 softmax。权重显示到小数点后两位。}
+\end{PrismNight}

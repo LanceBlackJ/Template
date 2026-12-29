@@ -1,0 +1,19 @@
+\begin{frame}{最高分项的权重随温度升高而下降}
+ \begin{columns}[c,onlytextwidth]
+ \column{.589\textwidth}
+  \input{sample/curve}
+  \TCap{虚线表示四项均分时的权重（25\%）}
+ \column{.357\textwidth}
+  \THead{不同温度下的权重}
+  \renewcommand{\arraystretch}{1.48}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+   \toprule \textbf{温度} $T$ & \textbf{最高分项权重}\\\midrule
+   0.5 & \textcolor{Sea}{\textbf{86.50\%}}\\
+   1.0 & 64.39\%\\
+   2.0 & 45.51\%\\\bottomrule
+  \end{tabular*}\par
+  \vspace{4.4mm}
+  \TMetric{40.99}{个百分点}\vspace{1.2mm}
+  \TText{温度从 0.5 升至 2，最高分项的权重从 86.50\% 降至 45.51\%。}
+ \end{columns}
+\end{frame}

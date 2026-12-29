@@ -1,0 +1,6 @@
+Model,Latency (ms),Accuracy (%)
+Model A,12,91.8
+Model B,6,85.1
+Model C,10,88.8
+Model D,18,90.3
+Model E,25,92.2

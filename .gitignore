@@ -1,0 +1,46 @@
+# XeLaTeX / Beamer build directories and auxiliary files
+build/
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex.gz(busy)
+*.xdv
+*.dvi
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ind
+*.ilg
+*.listing
+_minted*/
+*.pyg
+
+# Keep published PDFs, logos and chart assets in version control.
+
+# Python chart tools
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Editor and OS temporary files
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 122" role="img" aria-label="L">
+  <defs><linearGradient id="s" x1="0" x2="0" y1="1" y2="0">
+    <stop offset="0" stop-color="#E64D93"/><stop offset="1" stop-color="#478BE8"/>
+  </linearGradient></defs>
+  <g transform="translate(3 119) scale(100 -100)">
+    <path fill="#171A40" d="M.027 .092 C.133 .123 .167 .134 .196 .242 L.364 .857 C.39 .957 .33 .975 .247 .976 L.255 1.006 .711 1.006 .704 .976 C.605 .971 .57 .948 .541 .853 L.376 .246 C.354 .164 .37 .153 .427 .141 C.633 .099 .776 .207 .921 .454 L.958 .443 .809 .068 C.587 .109 .24 .059 .016 .055 Z"/>
+    <path fill="url(#s)" transform="translate(.89 .797) scale(.25)" d="M0 1.32 L.104 .19 .94 .54 .21 0 .94 -.54 .104 -.19 0 -1.32 -.104 -.19 -.94 -.54 -.21 0 -.94 .54 -.104 .19 Z"/>
+  </g>
+</svg>

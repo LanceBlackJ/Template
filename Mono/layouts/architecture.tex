@@ -1,0 +1,35 @@
+% 在 assets 中放入 architecture.pdf 可替换下方可编辑的示意图。
+\begin{frame}[plain]
+ \Fcanvas{%
+  \Ftop{black}{\Fhead\Fsize{14.5}{18}编码器与解码器}{\MonoPageCount}
+  \IfFileExists{assets/architecture.pdf}{%
+   \node at (8,4.51){\includegraphics[width=14.7cm,height=5.50cm,keepaspectratio]{assets/architecture.pdf}};
+  }{%
+  \begin{scope}[>=stealth,line width=.88pt,
+     stage/.style={minimum height=.92cm,minimum width=2.06cm,draw=black,font=\bfseries},
+     fuse/.style={stage,text=white,fill=black}]
+   \node (x) at (1.45,6.18){输入};
+   \node[stage] (a) at (3.58,6.18){编码层 1};
+   \node[stage] (b) at (5.24,4.53){编码层 2};
+   \node[fuse,minimum width=2.58cm] (c) at (8,2.87){瓶颈层};
+   \node[fuse] (d) at (10.76,4.53){解码层 2};
+   \node[fuse] (e) at (12.42,6.18){解码层 1};
+   \node (y) at (14.55,6.18){输出};
+   \draw[->] (x)--(a);
+   \draw[->] (a.south) |- (b.west);
+   \draw[->] (b.south) |- (c.west);
+   \draw[->] (c.east) -| (d.south);
+   \draw[->] (d.east) -| (e.south);
+   \draw[->] (e)--(y);
+   \draw[->,dash pattern=on 3pt off 2pt] (a)--(e);
+   \draw[->,dash pattern=on 3pt off 2pt] (b)--(d);
+   \foreach \py/\txt in {6.60/{H\times W},4.95/{H/2\times W/2},2.06/{H/4\times W/4}}
+     \node at (8,\py) {\Fsmall $\txt$};
+   \node[anchor=east] at (4.98,3.66) {\Fsmall 下采样};
+   \node[anchor=west] at (11.02,3.66) {\Fsmall 上采样};
+  \end{scope}}
+  \draw[line width=.6pt] (1,1.51)--(15,1.51);
+  \Fleft{1}{.92}{black}{\Fsmall\textbf{主路径}\quad 编码器逐层降低分辨率，解码器逐层恢复分辨率。}
+  \Fright{15}{.92}{black}{\Fsmall\textbf{跳跃连接}\quad 传递同尺度特征}
+ }
+\end{frame}

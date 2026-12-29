@@ -1,0 +1,9 @@
+\begin{frame}{为什么最高分项的权重会下降？}
+ \TDerive{Z(T)=\sum_j e^{s_j/T}}{定义归一化分母}{固定分数，设加权均值为 $\bar s=\sum_j p_j s_j$。}
+ \par\vspace{1.85mm}{\color{Sea!22}\hrule height .45pt}\vspace{1.85mm}
+ \TDerive{\frac{\mathrm d}{\mathrm dT}\log Z(T)=-\frac{\bar s}{T^2}}{对分母取对数再求导}{每个指数项的导数都含有因子 $-s_j/T^2$。}
+ \par\vspace{1.85mm}{\color{Sea!22}\hrule height .45pt}\vspace{1.85mm}
+ \TDerive{\frac{\mathrm d p_i}{\mathrm d T}=\frac{p_i}{T^2}(\bar s-s_i)}{比较分数与加权均值}{由 $\log p_i=s_i/T-\log Z$ 得到左式。权重变化的方向取决于分数差。}
+ \vspace{2.8mm}
+ \TStrip{分数不全相同时，最高分大于加权均值，最高分项的权重随温度升高而下降。}
+\end{frame}

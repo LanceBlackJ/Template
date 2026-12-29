@@ -1,0 +1,27 @@
+\begin{frame}{Transformer 编码层}
+ \centering
+ \begin{tikzpicture}[x=1cm,y=1cm,blk/.style={minimum width=1.62cm,minimum height=1.03cm,align=center,font=\small\bfseries,inner sep=1pt},flow/.style={-{Stealth[length=1.5mm]},PlumeSub,line width=.55pt}]
+  \path[use as bounding box] (-.48,-1.20) rectangle(13.47,2.36);
+  \node (x) at (0,0){$X$};
+  \foreach \x/\name/\textlabel/\c in {1.57/norm/归一化/Ocean,3.92/attn/多头注意力/PlumeAccent}{
+   \node[blk,text=\c,fill=\c!8](\name) at (\x,0){\textlabel};
+   \draw[\c,line width=1pt] (\name.north west)--(\name.north east);}
+  \node[circle,draw=PlumeAccent,text=PlumeAccent,inner sep=1.4mm] (sum) at (5.89,0){$+$};
+  \draw[flow](x)--(norm);\draw[flow](norm)--(attn);\draw[flow](attn)--(sum);
+  \draw[flow,draw=PlumeAccent](x.north)--(0,1.38)--node[above,font=\small]{残差连接}(5.89,1.38)--(sum.north);
+  \node[below=2mm,text=PlumeAccent] at (sum.south){$H$};
+  \PrismStep{2}{
+   \foreach \x/\name/\textlabel/\c in {7.52/normb/归一化/Ocean,9.79/ff/前馈网络/Berry}{
+    \node[blk,text=\c,fill=\c!8](\name) at (\x,0){\textlabel};
+    \draw[\c,line width=1pt] (\name.north west)--(\name.north east);}
+   \node[circle,draw=Berry,text=Berry,inner sep=1.4mm] (out) at (11.68,0){$+$};
+   \node (y) at (12.96,0){$Y$};
+   \draw[flow](sum)--(normb);\draw[flow](normb)--(ff);\draw[flow](ff)--(out);\draw[flow](out)--(y);
+   \draw[flow,draw=Berry](6.43,0)--(6.43,1.38)--node[above,font=\small]{残差连接}(11.68,1.38)--(out.north);
+   \fill[Berry](6.43,0)circle(.9pt);}
+ \end{tikzpicture}\par
+ \vspace{3mm}
+ \(\displaystyle H=X+\mathrm{MHA}(\mathrm{LN}(X))\)
+ \hspace{6mm}\PrismStep{2}{\(\displaystyle Y=H+\mathrm{FFN}(\mathrm{LN}(H))\)}
+ \PlumeNote{Pre-LN 结构示意，省略 Dropout。}
+\end{frame}
